@@ -8,14 +8,17 @@
   <link rel="canonical" href="https://furkankutlar.github.io/">
   <link rel="icon" href="assets/fk.svg" type="image/svg+xml">
   <link rel="preload" href="assets/plus-jakarta-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=2">
+  <link rel="stylesheet" href="style.css?v=3">
   <script>
     try {
       if (localStorage.getItem('fk-theme') === 'dark') document.documentElement.dataset.theme = 'dark';
     } catch {}
   </script>
-  <script src="site.js?v=2" defer></script>
-  <script src="motion.js" defer></script>
+  <script src="site.js?v=3" defer></script>
+  <script src="motion.js?v=3" defer></script>
+  <script src="projects.js" defer></script>
+  <script src="journey.js" defer></script>
+  <link rel="stylesheet" href="showcase.css">
 </head>
 <body id="baslangic">
   <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -49,6 +52,7 @@
         </button>
       </div>
     </div>
+    <span class="reading" aria-hidden="true"></span>
   </header>
   <main id="icerik">
     <section class="intro" id="hakkimda" aria-labelledby="isim">
@@ -87,7 +91,7 @@
             <span class="player"></span>
           </div>
           <div class="details">
-            <h3><a href="echo/">ECHO <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a></h3>
+            <h3><a href="#proje-echo" aria-haspopup="dialog">ECHO <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M12 4v16"/></svg></a></h3>
             <p>Bu platform oyununda zamanı geri sarıp kendi kopyanla bulmacaları çözüyorsun. Kopyanın önceki hareketlerini tekrarlamasını sağlayan sistemi geliştirdim.</p>
             <ul class="tags"><li>Dart</li><li>Flutter</li></ul>
           </div>
@@ -98,7 +102,7 @@
             <div class="phone"><img src="assets/mini-hesap.png" alt=""></div>
           </div>
           <div class="details">
-            <h3><a href="minihesap/">Mini Hesap <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a></h3>
+            <h3><a href="#proje-mini-hesap" aria-haspopup="dialog">Mini Hesap <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M12 4v16"/></svg></a></h3>
             <p>Esnafın alış ve satışlarını çevrimdışı kaydedebildiği bir mobil defter geliştirdim. Uygulama darayı düşerek net ağırlığı ve tutarı hesaplıyor, PDF fiş oluşturuyor.</p>
             <ul class="tags"><li>TypeScript</li><li>React Native</li><li>Expo</li></ul>
           </div>
@@ -106,13 +110,14 @@
         <article>
           <div class="cover exam" aria-hidden="true"><img src="assets/flight.svg" alt=""></div>
           <div class="details">
-            <h3><a href="https://sinavkapisi.com/">Sınav Kapısı <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a></h3>
+            <h3><a href="#proje-sinav-kapisi" aria-haspopup="dialog">Sınav Kapısı <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M12 4v16"/></svg></a></h3>
             <p>Öğrenciler için açıklamalı testler ve süreli deneme sınavları hazırladım. Öğrenciler yanlış cevapladıkları soruları kaydedip tekrar çözebiliyor.</p>
             <ul class="tags"><li>JavaScript</li><li>HTML</li><li>CSS</li></ul>
           </div>
         </article>
       </div>
     </section>
+    <canvas id="journey" aria-hidden="true" hidden></canvas>
     <section class="wrap section split" id="yetenekler">
       <h2><svg class="pixel" viewBox="0 0 20 16" aria-hidden="true"><path fill="currentColor" d="M5 3h2v2H5v2H3v2h2v2h2v2H5v-2H3V9H1V7h2V5h2zm10 0h-2v2h2v2h2v2h-2v2h-2v2h2v-2h2V9h2V7h-2V5h-2zM11 0h2v4h-1v4h-1v4h-1v4H8v-4h1V8h1V4h1z"/></svg>Yetenekler</h2>
       <dl class="skills">
@@ -146,5 +151,94 @@
       <div class="bottom"><small>© 2026 Furkan Kutlar</small><a href="#baslangic">Başa dön ↑</a></div>
     </div>
   </footer>
+  <dialog id="proje-echo" aria-labelledby="title-echo">
+    <div class="dialog-bar">
+      <h2 id="title-echo">ECHO</h2>
+      <a href="#projeler" class="dismiss" aria-label="Kapat" autofocus><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></a>
+    </div>
+    <div class="case">
+      <div class="gallery" role="group" aria-label="ECHO ekran görüntüleri">
+        <div class="slides">
+          <img loading="lazy" decoding="async" src="assets/echo-03_citadel.webp" alt="Saat kulesi ve zaman geçidi">
+          <img loading="lazy" decoding="async" src="assets/echo-04_foundry.webp" alt="Dökümhane bölümü" hidden>
+          <img loading="lazy" decoding="async" src="assets/echo-05_aether.webp" alt="Aether bölümü" hidden>
+        </div>
+        <div class="pager">
+          <button aria-label="Önceki görsel"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+          <span aria-live="polite" aria-atomic="true">1 / 3</span>
+          <button aria-label="Sonraki görsel"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+        </div>
+      </div>
+      <div class="case-copy">
+        <h3>Mobil oyun</h3>
+        <p>Bir düğmenin üzerinde dururken aynı anda kapıdan nasıl geçersin? ECHO’da zamanı geri sardığında eski hareketlerini bir kopyan tekrarlıyor. O düğmeyi basılı tutarken sen çıkışa ulaşabiliyorsun.</p>
+        <ul class="features"><li>Hareket kaydı ve zaman döngüleri</li><li>Lazerler, geçitler ve eş zamanlı bulmacalar</li><li>Toplanabilir kristaller ve karakter kostümleri</li></ul>
+        <ul class="tags"><li>Dart</li><li>Flutter</li></ul>
+        <div class="destinations">
+          <a href="https://apps.apple.com/tr/app/echo-zaman-d%C3%B6ng%C3%BCs%C3%BC/id6843800962" target="_blank" rel="noopener noreferrer" class="btn primary">App Store’da aç <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a href="echo/">Destek</a>
+        </div>
+      </div>
+    </div>
+  </dialog>
+  <dialog id="proje-mini-hesap" aria-labelledby="title-mini-hesap">
+    <div class="dialog-bar">
+      <h2 id="title-mini-hesap">Mini Hesap</h2>
+      <a href="#projeler" class="dismiss" aria-label="Kapat" autofocus><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></a>
+    </div>
+    <div class="case">
+      <div class="gallery" role="group" aria-label="Mini Hesap ekran görüntüleri">
+        <div class="slides">
+          <img loading="lazy" decoding="async" src="assets/mini-hesap.png" alt="Alış ve satış işlemi">
+          <img loading="lazy" decoding="async" src="assets/mini-prices.png" alt="Ürün fiyatları" hidden>
+          <img loading="lazy" decoding="async" src="assets/mini-report.png" alt="İşlem raporu" hidden>
+        </div>
+        <div class="pager">
+          <button aria-label="Önceki görsel"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+          <span aria-live="polite" aria-atomic="true">1 / 3</span>
+          <button aria-label="Sonraki görsel"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+        </div>
+      </div>
+      <div class="case-copy">
+        <h3>Mobil ve web uygulaması</h3>
+        <p>Esnafın tartı başında kullanabileceği bir alış ve satış defteri. Brüt ağırlık, dara ve kilogram fiyatı girildiğinde net miktarı ve ödenecek tutarı hesaplıyor.</p>
+        <ul class="features"><li>Ürüne göre ayrı alış ve satış fiyatları</li><li>Çevrimdışı işlem geçmişi</li><li>PDF fiş ve CSV raporu</li></ul>
+        <ul class="tags"><li>TypeScript</li><li>React Native</li><li>Expo</li></ul>
+        <div class="destinations">
+          <a href="https://minihesap.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn primary">Uygulamayı aç <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a href="minihesap/">Destek</a>
+        </div>
+      </div>
+    </div>
+  </dialog>
+  <dialog id="proje-sinav-kapisi" aria-labelledby="title-sinav-kapisi">
+    <div class="dialog-bar">
+      <h2 id="title-sinav-kapisi">Sınav Kapısı</h2>
+      <a href="#projeler" class="dismiss" aria-label="Kapat" autofocus><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></a>
+    </div>
+    <div class="case">
+      <div class="gallery" role="group" aria-label="Sınav Kapısı ekran görüntüleri">
+        <div class="slides">
+          <img loading="lazy" decoding="async" src="assets/sinav-home.webp" alt="Ders ve konu arama">
+          <img loading="lazy" decoding="async" src="assets/sinav-deneme.webp" alt="Deneme sınavları" hidden>
+          <img loading="lazy" decoding="async" src="assets/sinav-tools.webp" alt="Çalışma araçları" hidden>
+        </div>
+        <div class="pager">
+          <button aria-label="Önceki görsel"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+          <span aria-live="polite" aria-atomic="true">1 / 3</span>
+          <button aria-label="Sonraki görsel"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+        </div>
+      </div>
+      <div class="case-copy">
+        <h3>Eğitim sitesi</h3>
+        <p>Ortaokul öğrencileri ve mesleki sınavlara hazırlananlar için ücretsiz bir çalışma platformu. Öğrenciler bir konu seçip açıklamalı test çözüyor ve yanlış yaptıkları sorulara dönebiliyor.</p>
+        <ul class="features"><li>Ders ve konu bazında soru bankası</li><li>Süreli denemeler ve sonuç analizi</li><li>PDF test oluşturma ve net hesaplama</li></ul>
+        <ul class="tags"><li>JavaScript</li><li>HTML</li><li>CSS</li></ul>
+        <div class="destinations">
+          <a href="https://sinavkapisi.com/" target="_blank" rel="noopener noreferrer" class="btn primary">Siteye git <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </dialog>
 </body>
 </html>

@@ -7,29 +7,20 @@
   const ctx = field.getContext('2d');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const projects = document.querySelector('.projects');
-  const watched = [intro, projects, ...document.querySelectorAll('.skills > div')];
-  const played = new WeakSet();
+  const watched = [intro, projects];
   const visible = new Set();
-  const ease = 'cubic-bezier(.16,1,.3,1)';
-
-  // Reveal once, without hiding content while scripts are loading.
-  function reveal(group) {
-    if (played.has(group) || group === intro) return;
-    played.add(group);
-    if (reduced.matches) return;
-    const items = group === projects ? [...group.children] : [group];
-    items.forEach((el, i) => {
-      if (el.getBoundingClientRect().top < 0) return;
-      el.animate([{ opacity: 0, translate: '0 18px' }, { opacity: 1, translate: '0 0' }],
-        { duration: 460, delay: i * 65, easing: ease, fill: 'backwards' });
-    });
-  }
 
   let width = 0, height = 0, frame = 0, lastTime = 0;
   let enabled = false;
   let cursor = null, strength = 0;
   const waves = [];
   let points = [];
+  let sweep = 0;
+  // Channel the scroll wave through the dots that already respond to the pointer.
+  intro.addEventListener('sweep', event => {
+    sweep = event.detail;
+    schedule();
+  });
   let accent, dot;
   function resize() {
     if (!ctx || !enabled) return;
@@ -96,12 +87,20 @@
       ctx.globalAlpha = .11 * strength;
       ctx.fillRect(x - 200, y - 200, 400, 400);
     }
+    const crest = height * (.05 + sweep*1.6);
     for (const point of points) {
       const dx = point.x - x, dy = point.y - y;
       const weight = strength * Math.max(0, 1 - (dx * dx + dy * dy) / 32000) ** 3;
       let px = point.x + dx * weight * .44;
       let py = point.y + dy * weight * .44;
       let energy = weight;
+      if (sweep > 0) {
+        const distance = point.y - crest + Math.sin(point.x*.013 + sweep*6)*32;
+        const ripple = Math.max(0, 1 - Math.abs(distance)/114) ** 2 * Math.min(1,sweep*7);
+        px += ripple * Math.cos(point.x*.035) * 15;
+        py -= ripple * 27;
+        energy = Math.max(energy, ripple);
+      }
       for (const wave of waves) {
         const t = Math.max(0, (now - wave.time) / 850);
         const ax = point.x - wave.x, ay = point.y - wave.y;
@@ -166,7 +165,7 @@
     for (const group of watched) {
       const active = visible.has(group) && !document.hidden;
       group.classList.toggle('offscreen', !active);
-      if (active) reveal(group);
+
       if (!active || reduced.matches) {
         for (const animation of group.getAnimations({ subtree: true })) {
           if (animation.constructor === Animation) animation.cancel();

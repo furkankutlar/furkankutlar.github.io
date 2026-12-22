@@ -1,0 +1,79 @@
+/* Project viewer */
+article h3 .icon { color: var(--accent); border-radius: 50%; padding: 6px; width: 30px; height: 30px; background: var(--soft) }
+@media (prefers-reduced-motion: no-preference) and (hover:hover) {
+  .projects article:hover h3 .icon { transform: rotate(90deg); color: white; background: #6545df }
+}
+html:has(dialog[open]) { overflow: hidden }
+dialog {
+  position: fixed; margin: auto; padding: 0; border-radius: 22px; border: 1px solid var(--line);
+  width: min(1030px, 93vw); max-width: none; max-height: 90dvh; color: var(--ink);
+  background: var(--page); box-shadow: 0 35px 100px #09062750; overscroll-behavior: contain;
+}
+dialog::backdrop { background: #0c0a25a6; backdrop-filter: blur(9px) }
+@media (scripting: none) {
+  dialog:target { display: block; inset: 0; z-index: 10 }
+  dialog .pager { display: none }
+}
+.dialog-bar, .pager, .destinations { display: flex; align-items: center; gap: 18px }
+.dialog-bar {
+  position: sticky; top: 0; z-index: 1; justify-content: space-between; background: var(--page);
+  padding: 20px 28px; border-bottom: 1px solid var(--line)
+}
+.dialog-bar h2 { font-size: 26px }
+.dismiss, .pager button {
+  display: grid; place-items: center; border-radius: 50%; width: 40px; height: 40px;
+  background: var(--surface); border: 1px solid var(--line); transition: transform .2s var(--ease)
+}
+.dismiss:hover, .pager button:hover { color: var(--accent); border-color: var(--accent) }
+.dismiss:active, .pager button:active { transform: scale(.9) }
+.case { display: grid; align-items: center; grid-template-columns: 56% 1fr; gap: 34px; padding: 30px }
+.case-copy { font-size: 15px }
+.case-copy h3 { font-size: 17px; color: var(--accent); margin-bottom: 10px }
+.case-copy p { color: var(--text); line-height: 1.78 }
+.features { margin: 18px 0; padding-left: 18px; list-style: square; font-size: 14px; font-weight: 650 }
+.features li { padding: 3px 0 }
+.features li::marker { color: var(--accent) }
+.destinations { margin-top: 25px; font-size: 14px; font-weight: 700 }
+.destinations .btn { height: 46px; padding-inline: 18px }
+.destinations .icon { width: 15px }
+.destinations a + a:hover { color: var(--accent) }
+.gallery { min-width: 0 }
+.slides { display: grid; place-items: center; overflow: hidden; border-radius: 14px; background: var(--surface); touch-action: pan-y pinch-zoom }
+.slides img { width: 100%; user-select: none; -webkit-user-drag: none }
+#proje-echo .slides { aspect-ratio: 16/9; background: #101538 }
+#proje-mini-hesap .slides { height: clamp(305px, 47vh, 440px); background: linear-gradient(135deg,#c5f5e0,#88dcb9) }
+#proje-mini-hesap .slides img { height: clamp(268px, 42vh, 393px); width: auto; border-radius: 16px; border: 4px solid #10231d; box-shadow: 0 9px 30px #1c624439 }
+#proje-sinav-kapisi .slides { aspect-ratio: 1250/810; border: 1px solid var(--line) }
+.pager { justify-content: center; margin-top: 15px; font-size: 13px; font-weight: 700; font-variant-numeric: tabular-nums }
+.pager .icon { width: 17px }
+@media (max-width: 900px) {
+  .case { grid-template-columns: 48% 1fr; gap: 22px; padding: 22px }
+}
+@media (max-width: 740px) {
+  dialog { width: min(94vw,520px); max-height: 92dvh; border-radius: 18px }
+  .dialog-bar { padding: 12px 18px }
+  .dialog-bar h2 { font-size: 21px }
+  .case { grid-template-columns: 1fr; gap: 17px; padding: 16px }
+  .case-copy { font-size: 14px }
+  .pager { margin-top: 10px }
+  .features { margin: 12px 0; font-size: 13px }
+  .destinations { margin-top: 16px; flex-wrap: wrap }
+  #proje-mini-hesap .slides { height: min(31dvh, 300px) }
+  #proje-mini-hesap .slides img { height: min(28dvh,270px) }
+}
+
+/* The native scroll position is the clock for this scene. */
+#journey:not([hidden]) { display: block; width: 100%; height: clamp(208px, 21vw, 350px); image-rendering: pixelated }
+#journey:not([hidden]) + #yetenekler { border: 0 }
+.reading { position: absolute; bottom: -1px; left: 0; width: 100%; height: 3px; transform-origin: 0 50%; transform: scaleX(0); background: linear-gradient(90deg,#9574ff,#6443eb,#39c6ce) }
+main { overflow: clip }
+@media (prefers-reduced-motion: no-preference) {
+  dialog[open]::backdrop { animation: shade .28s ease-out }
+  .projects article { transform-origin: 50% 80% }
+  .intro .hero { transform-origin: center bottom }
+  .studio { transform-origin: center 65% }
+}
+@keyframes shade { from { opacity: 0 } }
+@media print {
+  #journey, .reading, dialog { display: none !important }
+}
