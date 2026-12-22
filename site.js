@@ -1,0 +1,52 @@
+const theme = document.querySelector('.theme');
+const toggle = document.querySelector('.toggle');
+const nav = document.querySelector('nav');
+const root = document.documentElement;
+theme.hidden = toggle.hidden = false;
+theme.setAttribute('aria-pressed', root.dataset.theme === 'dark');
+theme.addEventListener('click', () => {
+  const dark = root.dataset.theme !== 'dark';
+  root.dataset.theme = dark ? 'dark' : 'light';
+  theme.setAttribute('aria-pressed', dark);
+  try { localStorage.setItem('fk-theme', root.dataset.theme); } catch {}
+});
+
+function closeMenu() {
+  toggle.setAttribute('aria-expanded', 'false');
+}
+toggle.addEventListener('click', () => {
+  const open = toggle.getAttribute('aria-expanded') === 'true';
+  toggle.setAttribute('aria-expanded', !open);
+  if (!open) nav.querySelector('a').focus({preventScroll:true});
+});
+document.addEventListener('click', event => {
+  if (!toggle.contains(event.target)) closeMenu();
+});
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+    closeMenu();
+    toggle.focus();
+  }
+});
+document.addEventListener('focusin', event => {
+  if (!nav.contains(event.target) && event.target !== toggle) closeMenu();
+});
+const links = [...nav.querySelectorAll('a'), document.querySelector('.contact')];
+const sections = links.map(link => document.querySelector(link.hash));
+function markCurrentSection() {
+  const boundary = window.innerHeight * .4;
+  let current = sections.findLastIndex(section => section.getBoundingClientRect().top <= boundary);
+  if (window.scrollY + window.innerHeight >= root.scrollHeight - 2) {
+    const target = sections.findIndex(section => '#' + section.id === location.hash);
+    current = target >= 0 && sections[target].getBoundingClientRect().top >= 0
+      ? target : links.length - 2;
+  }
+  links.forEach((link, index) => {
+    if (index === current) link.setAttribute('aria-current', 'location');
+    else link.removeAttribute('aria-current');
+  });
+}
+window.addEventListener('scroll', markCurrentSection, {passive:true});
+window.addEventListener('resize', markCurrentSection);
+window.addEventListener('hashchange', markCurrentSection);
+markCurrentSection();

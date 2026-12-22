@@ -1,326 +1,143 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="tr">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Biz &mdash; Birlikte Geçen Zaman</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;1,9..144,500&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
-<style>
-
-  /* ========================================================
-     DÜZENLENEBİLİR AYARLAR — Sadece burayı değiştirmen yeterli
-     ======================================================== */
-  :root{
-    /* Pastel palet */
-    --cream:     #FDF6F0;
-    --blush:     #F7C9DA;
-    --lavender:  #D9CCF2;
-    --mint:      #C7F0DE;
-    --plum:      #4B3B4F;
-    --gold:      #F0BE7E;
-  }
-
-  *{ box-sizing:border-box; margin:0; padding:0; }
-
-  html{ scroll-behavior:smooth; }
-
-  body{
-    font-family:'Quicksand', sans-serif;
-    background:var(--cream);
-    color:var(--plum);
-    min-height:100vh;
-    overflow-x:hidden;
-    position:relative;
-  }
-
-  /* ---------- Arka plan: yumuşak akan pastel lekeler ---------- */
-  .bg-blobs{
-    position:fixed;
-    inset:0;
-    z-index:0;
-    overflow:hidden;
-    pointer-events:none;
-  }
-  .blob{
-    position:absolute;
-    border-radius:50%;
-    filter:blur(70px);
-    opacity:.55;
-    animation:drift 22s ease-in-out infinite;
-  }
-  .blob.b1{ width:420px; height:420px; background:var(--blush); top:-120px; left:-100px; animation-delay:0s; }
-  .blob.b2{ width:380px; height:380px; background:var(--lavender); top:20%; right:-140px; animation-delay:4s; }
-  .blob.b3{ width:340px; height:340px; background:var(--mint); bottom:-140px; left:10%; animation-delay:8s; }
-  .blob.b4{ width:260px; height:260px; background:var(--gold); bottom:10%; right:5%; opacity:.35; animation-delay:2s; }
-
-  @keyframes drift{
-    0%,100%{ transform:translate(0,0) scale(1); }
-    50%{ transform:translate(30px,-40px) scale(1.08); }
-  }
-
-  /* ---------- Uçuşan kalpler ---------- */
-  .hearts{ position:fixed; inset:0; z-index:1; pointer-events:none; overflow:hidden; }
-  .heart{
-    position:absolute;
-    bottom:-40px;
-    font-size:18px;
-    color:var(--blush);
-    opacity:.7;
-    animation:float-up linear infinite;
-    user-select:none;
-  }
-  @keyframes float-up{
-    0%{ transform:translateY(0) translateX(0) rotate(0deg); opacity:0; }
-    10%{ opacity:.8; }
-    90%{ opacity:.6; }
-    100%{ transform:translateY(-110vh) translateX(20px) rotate(25deg); opacity:0; }
-  }
-
-  /* ---------- İçerik ---------- */
-  .wrap{
-    position:relative;
-    z-index:2;
-    max-width:880px;
-    margin:0 auto;
-    padding:64px 24px 80px;
-    text-align:center;
-  }
-
-  .eyebrow{
-    font-size:14px;
-    letter-spacing:.22em;
-    text-transform:uppercase;
-    color:var(--plum);
-    opacity:.55;
-    font-weight:600;
-    margin-bottom:18px;
-  }
-
-  h1{
-    font-family:'Fraunces', serif;
-    font-weight:500;
-    font-size:clamp(34px, 6vw, 60px);
-    line-height:1.1;
-    letter-spacing:-0.01em;
-  }
-  h1 em{
-    font-style:italic;
-    font-weight:500;
-    color:#C97F9E;
-  }
-
-  .since{
-    margin-top:14px;
-    font-size:16px;
-    opacity:.65;
-    font-weight:500;
-  }
-
-  /* ---------- Sayaç: kalp biçiminde kümelenmiş kartlar ---------- */
-  .counter{
-    margin-top:56px;
-    display:grid;
-    grid-template-columns:repeat(5, 1fr);
-    gap:16px;
-    max-width:760px;
-    margin-left:auto;
-    margin-right:auto;
-  }
-
-  .unit{
-    background:rgba(255,255,255,.55);
-    backdrop-filter:blur(14px);
-    border:1px solid rgba(255,255,255,.7);
-    border-radius:22px;
-    padding:22px 8px 18px;
-    box-shadow:0 12px 30px -12px rgba(75,59,79,.18);
-    animation:breathe 4.5s ease-in-out infinite;
-  }
-  .unit:nth-child(2){ animation-delay:.2s; }
-  .unit:nth-child(3){ animation-delay:.4s; }
-  .unit:nth-child(4){ animation-delay:.6s; }
-  .unit:nth-child(5){ animation-delay:.8s; }
-
-  @keyframes breathe{
-    0%,100%{ transform:translateY(0); }
-    50%{ transform:translateY(-6px); }
-  }
-
-  .unit .num{
-    font-family:'Fraunces', serif;
-    font-weight:600;
-    font-size:clamp(28px, 5vw, 42px);
-    color:var(--plum);
-    font-variant-numeric:tabular-nums;
-  }
-  .unit .label{
-    margin-top:4px;
-    font-size:12px;
-    letter-spacing:.08em;
-    text-transform:uppercase;
-    color:var(--plum);
-    opacity:.55;
-    font-weight:600;
-  }
-
-  .unit.gold{ background:linear-gradient(160deg, rgba(240,190,126,.35), rgba(255,255,255,.5)); }
-
-  /* ---------- Saniye satırı (küçük, nabız gibi) ---------- */
-  .seconds-row{
-    margin-top:18px;
-    font-size:14px;
-    opacity:.55;
-    font-weight:500;
-  }
-  .seconds-row .sec-num{
-    font-weight:700;
-    color:#C97F9E;
-    font-variant-numeric:tabular-nums;
-  }
-
-  /* ---------- Alt mesaj ---------- */
-  .message{
-    margin-top:64px;
-    font-family:'Fraunces', serif;
-    font-style:italic;
-    font-weight:500;
-    font-size:clamp(18px, 3vw, 22px);
-    line-height:1.6;
-    max-width:520px;
-    margin-left:auto;
-    margin-right:auto;
-    color:var(--plum);
-    opacity:.85;
-  }
-
-  .divider{
-    width:48px;
-    height:2px;
-    background:var(--blush);
-    border-radius:2px;
-    margin:40px auto;
-  }
-
-  footer{
-    margin-top:60px;
-    font-size:12px;
-    opacity:.4;
-    font-weight:500;
-  }
-
-  /* ---------- Mobil uyum ---------- */
-  @media (max-width:640px){
-    .counter{ grid-template-columns:repeat(3, 1fr); }
-    .unit{ padding:18px 6px 14px; }
-    .wrap{ padding:48px 18px 60px; }
-  }
-  @media (max-width:380px){
-    .counter{ grid-template-columns:repeat(2, 1fr); gap:12px; }
-  }
-
-  @media (prefers-reduced-motion: reduce){
-    *{ animation:none !important; transition:none !important; }
-  }
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Furkan Kutlar | Yazılım Geliştirici</title>
+  <meta name="description" content="Furkan Kutlar, Elektrik-Elektronik Mühendisliği öğrencisi ve yazılım geliştirici. ECHO, Mini Hesap ve Sınav Kapısı projelerim, kullandığım teknolojiler ve özgeçmişim.">
+  <link rel="canonical" href="https://furkankutlar.github.io/">
+  <link rel="icon" href="assets/fk.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/plus-jakarta-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script>
+    try {
+      if (localStorage.getItem('fk-theme') === 'dark') document.documentElement.dataset.theme = 'dark';
+    } catch {}
+  </script>
+  <script src="site.js" defer></script>
 </head>
-<body>
-
-  <div class="bg-blobs">
-    <div class="blob b1"></div>
-    <div class="blob b2"></div>
-    <div class="blob b3"></div>
-    <div class="blob b4"></div>
-  </div>
-  <div class="hearts" id="hearts"></div>
-
-  <div class="wrap">
-    <div class="eyebrow">Aşkımızın Zamanı</div>
-
-    <h1>Seninle geçen <em>her an</em><br>bir hediye</h1>
-
-    <div class="since">20 Haziran 2026'dan beri birlikteyiz</div>
-
-    <div class="counter" id="counter">
-      <div class="unit"><div class="num" id="years">0</div><div class="label">Yıl</div></div>
-      <div class="unit"><div class="num" id="months">0</div><div class="label">Ay</div></div>
-      <div class="unit"><div class="num" id="days">0</div><div class="label">Gün</div></div>
-      <div class="unit"><div class="num" id="hours">0</div><div class="label">Saat</div></div>
-      <div class="unit gold"><div class="num" id="minutes">0</div><div class="label">Dakika</div></div>
+<body id="baslangic">
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="mail" viewBox="0 0 24 24"><rect x="2" y="4.5" width="20" height="15" rx="3"/><path d="m3 6 9 7 9-7"/></symbol>
+    <symbol id="github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .7a11.6 11.6 0 0 0-3.67 22.6c.58.1.79-.25.79-.56l-.01-2.16c-3.23.7-3.91-1.37-3.91-1.37-.53-1.34-1.29-1.69-1.29-1.69-1.05-.72.08-.71.08-.71 1.17.08 1.78 1.2 1.78 1.2 1.04 1.77 2.72 1.26 3.38.96.1-.75.4-1.26.74-1.55-2.58-.29-5.29-1.29-5.29-5.73 0-1.27.45-2.3 1.2-3.12-.12-.29-.52-1.47.12-3.07 0 0 .98-.31 3.19 1.19a11.08 11.08 0 0 1 5.81 0c2.21-1.5 3.18-1.19 3.18-1.19.64 1.6.24 2.78.12 3.07.74.82 1.19 1.85 1.19 3.12 0 4.45-2.71 5.43-5.3 5.72.42.36.79 1.07.79 2.16l-.01 3.17c0 .31.21.67.8.56A11.6 11.6 0 0 0 12 .7Z"/></symbol>
+  </svg>
+  <a class="skip" href="#icerik">İçeriğe geç</a>
+  <header>
+    <div class="wrap bar">
+      <a class="brand" aria-label="Furkan Kutlar, başa dön" href="#baslangic">
+        <svg viewBox="0 0 36 14" aria-hidden="true">
+          <path fill="var(--accent)" d="M5 2h2v2H5v2H3v2h2v2h2v2H5v-2H3V8H1V6h2V4h2zm26 0h-2v2h2v2h2v2h-2v2h-2v2h2v-2h2V8h2V6h-2V4h-2z"/>
+          <path fill="currentColor" d="M9 1h8v2.5h-5v2.3h4V8h-4v5H9zm10 0h3v4.5h1.5V3H25V1h3v3h-2v2h-1.5v2H26v2h2v3h-3v-2h-1.5V8.5H22V13h-3z"/>
+        </svg>
+      </a>
+      <nav id="menu" aria-label="Ana menü">
+        <a href="#hakkimda" aria-current="location">Hakkımda</a>
+        <a href="#projeler">Projeler</a>
+        <a href="#yetenekler">Yetenekler</a>
+        <a href="#egitim">Eğitim</a>
+      </nav>
+      <div class="actions">
+        <button class="theme" aria-label="Koyu tema" aria-pressed="false" hidden>
+          <svg class="icon moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/></svg>
+          <svg class="icon sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+        </button>
+        <a class="btn contact" href="#iletisim">İletişime geç <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+        <button class="toggle" aria-controls="menu" aria-expanded="false" aria-label="Menü" hidden>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+        </button>
+      </div>
     </div>
-
-    <div class="seconds-row">ve <span class="sec-num" id="seconds">0</span> saniye ✨</div>
-
-    <div class="divider"></div>
-
-    <p class="message">
-      "Zaman geçtikçe anladım ki, sana olan aşkım saatlerle, günlerle
-      değil; kalbimin her atışıyla ölçülüyor."
-    </p>
-
-    <footer>Sonsuza kadar, seninle 💗</footer>
-  </div>
-
-<script>
-  // ============================================================
-  // DÜZENLENEBİLİR: Birlikte olmaya başladığınız tarih/saat
-  // Format: YYYY, AY-1 (0=Ocak), GÜN, SAAT, DAKİKA
-  // ============================================================
-  const startDate = new Date(2026, 5, 20, 0, 0, 0); // 20 Haziran 2026, 00:00
-
-  function calcDiff(start, now){
-    let years = now.getFullYear() - start.getFullYear();
-    let months = now.getMonth() - start.getMonth();
-    let days = now.getDate() - start.getDate();
-    let hours = now.getHours() - start.getHours();
-    let minutes = now.getMinutes() - start.getMinutes();
-    let seconds = now.getSeconds() - start.getSeconds();
-
-    if(seconds < 0){ seconds += 60; minutes--; }
-    if(minutes < 0){ minutes += 60; hours--; }
-    if(hours < 0){ hours += 24; days--; }
-    if(days < 0){
-      const prevMonth = new Date(now.getFullYear(), now.getMonth(), 0);
-      days += prevMonth.getDate();
-      months--;
-    }
-    if(months < 0){ months += 12; years--; }
-
-    return {years, months, days, hours, minutes, seconds};
-  }
-
-  function update(){
-    const now = new Date();
-    const d = calcDiff(startDate, now);
-    document.getElementById('years').textContent = d.years;
-    document.getElementById('months').textContent = d.months;
-    document.getElementById('days').textContent = d.days;
-    document.getElementById('hours').textContent = d.hours;
-    document.getElementById('minutes').textContent = d.minutes;
-    document.getElementById('seconds').textContent = d.seconds;
-  }
-
-  update();
-  setInterval(update, 1000);
-
-  // ---------- Uçuşan kalp efekti ----------
-  const heartsContainer = document.getElementById('hearts');
-  const heartChars = ['💗','💕','♡'];
-  function spawnHeart(){
-    const el = document.createElement('div');
-    el.className = 'heart';
-    el.textContent = heartChars[Math.floor(Math.random()*heartChars.length)];
-    el.style.left = Math.random()*100 + 'vw';
-    el.style.fontSize = (12 + Math.random()*14) + 'px';
-    const duration = 10 + Math.random()*8;
-    el.style.animationDuration = duration + 's';
-    heartsContainer.appendChild(el);
-    setTimeout(()=> el.remove(), duration*1000);
-  }
-  setInterval(spawnHeart, 1400);
-  for(let i=0;i<5;i++) setTimeout(spawnHeart, i*400);
-</script>
-
+  </header>
+  <main id="icerik">
+    <section class="intro" id="hakkimda" aria-labelledby="isim">
+      <div class="wrap hero">
+        <div class="bio">
+          <p class="hello"><span aria-hidden="true">👋</span> Merhaba, ben</p>
+          <h1 id="isim">Furkan Kutlar<span>.</span></h1>
+          <p class="role">Yazılım Geliştirici</p>
+          <p class="about">Elektrik-Elektronik Mühendisliği 2. sınıf öğrencisiyim. <span>Mobil uygulamalar, oyunlar ve web siteleri geliştiriyorum.</span></p>
+          <div class="links">
+            <a class="btn primary" href="Furkan-Kutlar-CV.pdf" download>
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M3 15v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4"/></svg>
+              CV’mi indir
+            </a>
+            <a class="btn secondary" href="https://github.com/furkankutlar"><svg class="icon" aria-hidden="true"><use href="#github"/></svg>GitHub<svg class="icon small" aria-hidden="true"><use href="#arrow"/></svg></a>
+          </div>
+        </div>
+        <img class="studio" src="assets/studio.webp" width="1536" height="1024" fetchpriority="high" alt="">
+      </div>
+    </section>
+    <section class="wrap section" id="projeler">
+      <h2>
+        <svg class="pixel" viewBox="0 0 20 18" aria-hidden="true"><path fill="currentColor" d="M1 1h7v1h2v1h8v1h1v3h1v3h-1v3h-1v3h-1v1H1v-1H0V2h1z"/><path fill="#c8baff" d="M2 3h5v1h2v1h8v1H4v1H3v3H2z"/><path fill="#a68aff" d="M5 8h13v1h-1v3h-1v3H3v-2h1v-3h1z"/><path fill="#e6dfff" d="M5 8h13v1H5z"/></svg>
+        Seçili projeler
+      </h2>
+      <div class="projects">
+        <article>
+          <div class="cover echo" aria-hidden="true">
+            <svg viewBox="0 0 139 30" class="echo-logo">
+              <path fill-rule="evenodd" d="M0 0h30v6H8v6h18v6H8v6h22v6H0zM38 0h27v6H42v18h23v6H38v-3h-4V3h4zM70 0h8v12h15V0h8v30h-8V18H78v12h-8zM110 0h25v3h4v24h-4v3h-25v-3h-4V3h4zM114 6v18h17V6z"/>
+            </svg>
+            <span class="player"></span>
+          </div>
+          <div class="details">
+            <h3><a href="echo/">ECHO <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a></h3>
+            <p>Bu platform oyununda zamanı geri sarıp kendi kopyanla bulmacaları çözüyorsun. Kopyanın önceki hareketlerini tekrarlamasını sağlayan sistemi geliştirdim.</p>
+            <ul class="tags"><li>Dart</li><li>Flutter</li></ul>
+          </div>
+        </article>
+        <article>
+          <div class="cover mini" aria-hidden="true">
+            <div class="app-logo"><img src="assets/mini-icon.png" alt="">Mini Hesap</div>
+            <div class="phone"><img src="assets/mini-hesap.png" alt=""></div>
+          </div>
+          <div class="details">
+            <h3><a href="minihesap/">Mini Hesap <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a></h3>
+            <p>Esnafın alış ve satışlarını çevrimdışı kaydedebildiği bir mobil defter geliştirdim. Uygulama darayı düşerek net ağırlığı ve tutarı hesaplıyor, PDF fiş oluşturuyor.</p>
+            <ul class="tags"><li>TypeScript</li><li>React Native</li><li>Expo</li></ul>
+          </div>
+        </article>
+        <article>
+          <div class="cover exam" aria-hidden="true"><img src="assets/flight.svg" alt=""></div>
+          <div class="details">
+            <h3><a href="https://sinavkapisi.com/">Sınav Kapısı <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a></h3>
+            <p>Öğrenciler için açıklamalı testler ve süreli deneme sınavları hazırladım. Öğrenciler yanlış cevapladıkları soruları kaydedip tekrar çözebiliyor.</p>
+            <ul class="tags"><li>JavaScript</li><li>HTML</li><li>CSS</li></ul>
+          </div>
+        </article>
+      </div>
+    </section>
+    <section class="wrap section split" id="yetenekler">
+      <h2><svg class="pixel" viewBox="0 0 20 16" aria-hidden="true"><path fill="currentColor" d="M5 3h2v2H5v2H3v2h2v2h2v2H5v-2H3V9H1V7h2V5h2zm10 0h-2v2h2v2h2v2h-2v2h-2v2h2v-2h2V9h2V7h-2V5h-2zM11 0h2v4h-1v4h-1v4h-1v4H8v-4h1V8h1V4h1z"/></svg>Yetenekler</h2>
+      <dl>
+        <div><dt>Mobil uygulama</dt><dd>Dart ve Flutter ile oyunlar, TypeScript ve React Native ile iOS ve Android uygulamaları geliştiriyorum.</dd></div>
+        <div><dt>Oyun geliştirme</dt><dd>Unity ve C# ile bir balıkçılık oyununda tekne kontrolü, hava durumu ve balık tutma mekanikleri üzerinde çalışıyorum.</dd></div>
+        <div><dt>Web ve masaüstü</dt><dd>JavaScript, HTML ve CSS ile web siteleri hazırlıyorum. TypeScript, React ve Tauri ile cari hesap ve stok takibi için masaüstü yazılımı geliştiriyorum.</dd></div>
+        <div><dt>Sayısal tasarım</dt><dd>Verilog ile mantık devreleri tasarlayıp simülasyonda test ediyor, Basys 2 FPGA kartı için derliyorum.</dd></div>
+      </dl>
+    </section>
+    <section class="wrap section split" id="egitim">
+      <h2><svg class="pixel" viewBox="0 0 20 18" aria-hidden="true"><path fill="currentColor" d="M8 1h4v1h3v1h3v1h2v2h-2v1h-3v1h-3v1H8V8H5V7H2V6H0V4h2V3h3V2h3zM3 9h2v1h3v1h4v-1h3V9h2v5h-3v1H6v-1H3zm15-1h2v7h-2z"/></svg>Eğitim</h2>
+      <div class="school">
+        <h3>Adana Alparslan Türkeş Bilim ve Teknoloji Üniversitesi</h3>
+        <p>Elektrik-Elektronik Mühendisliği (İngilizce)</p>
+        <p>2. sınıf öğrencisi</p>
+      </div>
+    </section>
+  </main>
+  <footer id="iletisim">
+    <div class="wrap">
+      <div class="reach">
+        <div>
+          <h2>İletişim</h2>
+          <a class="email" href="mailto:furkan_kutlar@outlook.com"><svg class="icon" aria-hidden="true"><use href="#mail"/></svg>furkan_kutlar@outlook.com</a>
+        </div>
+        <div class="policy"><strong>ECHO</strong><a href="echo/">Destek</a><a href="echo/privacy-policy.html">Gizlilik politikası</a></div>
+        <div class="policy"><strong>Mini Hesap</strong><a href="minihesap/">Destek</a><a href="minihesap/privacy-policy.html">Gizlilik politikası</a></div>
+      </div>
+      <div class="bottom"><small>© 2026 Furkan Kutlar</small><a href="#baslangic">Başa dön ↑</a></div>
+    </div>
+  </footer>
 </body>
 </html>
