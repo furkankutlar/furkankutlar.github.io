@@ -5,6 +5,7 @@
   const nav = document.querySelector('nav');
   const langButtons = [...document.querySelectorAll('[data-set-lang]')];
   const copyButtons = [...document.querySelectorAll('.copy-email-btn')];
+  const cvLinks = [...document.querySelectorAll('.cv-download')];
   const toast = document.querySelector('.toast');
   const themeMeta = document.querySelector('meta[name="theme-color"]');
 
@@ -224,6 +225,12 @@
     }
     for (const btn of langButtons) {
       btn.setAttribute('aria-pressed', String(btn.dataset.setLang === lang));
+    }
+    const cvHref = lang === 'en' ? 'Furkan-Kutlar-CV-EN.pdf?v=1' : 'Furkan-Kutlar-CV.pdf?v=3';
+    const cvFile = lang === 'en' ? 'Furkan-Kutlar-CV-EN.pdf' : 'Furkan-Kutlar-CV.pdf';
+    for (const link of cvLinks) {
+      link.setAttribute('href', cvHref);
+      link.setAttribute('download', cvFile);
     }
     if (persist) { try { localStorage.setItem('fk-lang', lang); } catch {} }
     window.dispatchEvent(new CustomEvent('fk:langchange', { detail: lang }));
