@@ -77,3 +77,6 @@ main { overflow: clip }
 @media print {
   #journey, .reading, dialog { display: none !important }
 }
+@media (pointer: coarse) {
+  dialog::backdrop { backdrop-filter: none; background: #0c0a25bd }
+}

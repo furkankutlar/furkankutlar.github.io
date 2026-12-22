@@ -49,20 +49,28 @@ document.addEventListener('focusin', event => {
 });
 const links = [...nav.querySelectorAll('a'), document.querySelector('.contact')];
 const sections = links.map(link => document.querySelector(link.hash));
+let offsets, pageHeight, selected = 0;
+function measureSections() {
+  offsets = sections.map(section => section.offsetTop);
+  pageHeight = root.scrollHeight;
+  markCurrentSection();
+}
 function markCurrentSection() {
-  const boundary = window.innerHeight * .4;
-  let current = sections.findLastIndex(section => section.getBoundingClientRect().top <= boundary);
-  if (window.scrollY + window.innerHeight >= root.scrollHeight - 2) {
+  const y = Math.max(0, scrollY);
+  const boundary = y + innerHeight * .4;
+  let current = offsets.findLastIndex(top => top <= boundary);
+  if (y + innerHeight >= pageHeight - 2) {
     const target = sections.findIndex(section => '#' + section.id === location.hash);
-    current = target >= 0 && sections[target].getBoundingClientRect().top >= 0
+    current = target >= 0 && offsets[target] >= y
       ? target : links.length - 2;
   }
-  links.forEach((link, index) => {
-    if (index === current) link.setAttribute('aria-current', 'location');
-    else link.removeAttribute('aria-current');
-  });
+  if (current === selected) return;
+  links[selected]?.removeAttribute('aria-current');
+  links[current]?.setAttribute('aria-current', 'location');
+  selected = current;
 }
+new ResizeObserver(measureSections).observe(document.body);
 window.addEventListener('scroll', markCurrentSection, {passive:true});
 window.addEventListener('resize', markCurrentSection);
 window.addEventListener('hashchange', markCurrentSection);
-markCurrentSection();
+measureSections();

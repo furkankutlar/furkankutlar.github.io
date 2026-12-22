@@ -14,43 +14,45 @@
   let enabled = false;
   let cursor = null, strength = 0;
   const waves = [];
-  let points = [];
+  const columns = [];
   let sweep = 0;
   // Channel the scroll wave through the dots that already respond to the pointer.
   intro.addEventListener('sweep', event => {
-    sweep = event.detail;
+    const progress = event.detail;
+    const next = progress > .84 ? 0 : progress;
+    if (next === sweep) return;
+    sweep = next;
     schedule();
   });
-  let accent, dot;
+  let accent, glow, bio, dirty = null;
   function resize() {
     if (!ctx || !enabled) return;
-    width = field.clientWidth;
-    height = field.clientHeight;
-    const dpr = Math.min(2, devicePixelRatio);
-    field.width = Math.round(width * dpr);
-    field.height = Math.round(height * dpr);
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    const css = getComputedStyle(intro);
-    const bio = intro.querySelector('.bio').getBoundingClientRect();
-    const origin = intro.getBoundingClientRect();
-    accent = css.getPropertyValue('--accent').trim();
-    dot = css.getPropertyValue('--dots').trim();
-    points = [];
-    for (let y = (height % 21) / 2; y < height; y += 21) {
-      for (let x = (width % 21) / 2; x < width; x += 21) {
-        const fade = width <= 740 ? (y / height - .33) * 1.6 : x / width * 1.55 - .31;
-        const margin = Math.max(x - bio.right + origin.left, bio.left - origin.left - x,
-          y - bio.bottom + origin.top, bio.top - origin.top - y);
-        const contrast = .23 + .77 * Math.max(0, Math.min(1, margin / 60));
-        points.push({ x, y, alpha: Math.min(.98, Math.max(.05, fade)), contrast });
-      }
+    const w = field.clientWidth, h = field.clientHeight;
+    const color = getComputedStyle(intro).getPropertyValue('--accent').trim();
+    if (width === w && height === h && accent === color) return;
+    const copy = intro.querySelector('.bio');
+    bio = { left: copy.offsetLeft, top: copy.offsetTop,
+      right: copy.offsetLeft + copy.offsetWidth, bottom: copy.offsetTop + copy.offsetHeight };
+    accent = color;
+    // Only the moving overlay needs a buffer. One pixel per CSS pixel keeps
+    // the grid crisp without a fourfold redraw on high-density phones.
+    field.width = width = w;
+    field.height = height = h;
+    dirty = null;
+    glow = ctx.createRadialGradient(0, 0, 0, 0, 0, 200);
+    glow.addColorStop(0, accent);
+    glow.addColorStop(1, accent + '00');
+    columns.length = 0;
+    for (let x = (width / 2) % 21; x < width; x += 21) {
+      columns.push({x, shift:Math.cos(x*.035)*15});
     }
-    schedule();
+    if (cursor || sweep || waves.length) schedule();
+    else field.dataset.active = 'false';
   }
 
   function schedule() {
     if (!enabled || frame) return;
-    field.dataset.active = 'true';
+    if (field.dataset.active !== 'true') field.dataset.active = 'true';
     frame = requestAnimationFrame(draw);
   }
 
@@ -75,49 +77,53 @@
     const x = cursor?.x ?? 0, y = cursor?.y ?? 0;
     const offsetX = (x / width - .5) * 28 * strength;
     const offsetY = (y / height - .5) * 19 * strength;
-    studio.style.transform = cursor ? 'translate3d(' + offsetX + 'px,' + offsetY + 'px,0)' : '';
-    orbit.style.transform = cursor ? 'translate3d(' + (-offsetX * 2.2) + 'px,' + (-offsetY * 2.2) + 'px,0)' : '';
+    if (cursor || studio.style.transform) {
+      studio.style.transform = cursor ? 'translate3d(' + offsetX + 'px,' + offsetY + 'px,0)' : '';
+      orbit.style.transform = cursor ? 'translate3d(' + (-offsetX * 2.2) + 'px,' + (-offsetY * 2.2) + 'px,0)' : '';
+    }
     while (waves.length && now - waves[0].time >= 850) waves.shift();
-    ctx.clearRect(0, 0, width, height);
+    if (dirty) ctx.clearRect(dirty.x, dirty.y, dirty.w, dirty.h);
+    dirty = null;
+    const crest = height * (.05 + sweep*1.6);
+    if (waves.length || (sweep && strength)) dirty = {x:0,y:0,w:width,h:height};
+    else if (sweep) dirty = {x:0,y:crest-180,w:width,h:340};
+    else if (strength) dirty = {x:x-210,y:y-210,w:420,h:420};
     if (strength) {
-      const glow = ctx.createRadialGradient(x, y, 0, x, y, 200);
-      glow.addColorStop(0, accent);
-      glow.addColorStop(1, accent + '00');
+      ctx.translate(x,y);
       ctx.fillStyle = glow;
       ctx.globalAlpha = .11 * strength;
-      ctx.fillRect(x - 200, y - 200, 400, 400);
+      ctx.fillRect(-200, -200, 400, 400);
+      ctx.resetTransform();
     }
-    const crest = height * (.05 + sweep*1.6);
-    for (const point of points) {
-      const dx = point.x - x, dy = point.y - y;
-      const weight = strength * Math.max(0, 1 - (dx * dx + dy * dy) / 32000) ** 3;
-      let px = point.x + dx * weight * .44;
-      let py = point.y + dy * weight * .44;
-      let energy = weight;
-      if (sweep > 0) {
-        const distance = point.y - crest + Math.sin(point.x*.013 + sweep*6)*32;
-        const ripple = Math.max(0, 1 - Math.abs(distance)/114) ** 2 * Math.min(1,sweep*7);
-        px += ripple * Math.cos(point.x*.035) * 15;
-        py -= ripple * 27;
-        energy = Math.max(energy, ripple);
-      }
-      for (const wave of waves) {
-        const t = Math.max(0, (now - wave.time) / 850);
-        const ax = point.x - wave.x, ay = point.y - wave.y;
-        const distance = Math.sqrt(ax * ax + ay * ay) || 1;
-        const intensity = (1 - t) * Math.max(0, 1 - Math.abs(distance - 490 * t) / 70);
-        px += ax / distance * intensity * 15;
-        py += ay / distance * intensity * 15;
-        energy = Math.max(energy, intensity);
-      }
-      const size = 2 + 3.5 * energy;
-      ctx.globalAlpha = point.alpha;
-      ctx.fillStyle = dot;
-      ctx.fillRect(px - 1, py - 1, 2, 2);
-      if (energy > .01) {
-        ctx.globalAlpha = energy * .68 * point.contrast;
-        ctx.fillStyle = accent;
-        ctx.fillRect(px - size / 2, py - size / 2, size, size);
+    ctx.fillStyle = accent;
+    const start = (height/2) % 21;
+    for (const wave of waves) wave.t = Math.max(0, (now-wave.time)/850);
+    if (dirty) for (const col of columns) {
+      const dx = col.x - x;
+      if (col.x < dirty.x || col.x > dirty.x + dirty.w) continue;
+      const center = crest - Math.sin(col.x*.013 + sweep*6)*32;
+      const bottom = Math.min(height,dirty.y+dirty.h);
+      const first = start + Math.max(0,Math.ceil((dirty.y-start)/21))*21;
+      for (let row=first; row<bottom; row+=21) {
+        const dy = row-y;
+        const weight = strength && strength * Math.max(0,1-(dx*dx+dy*dy)/32000) ** 3;
+        const ripple = sweep && Math.max(0,1-Math.abs(row-center)/114) ** 2 * Math.min(1,sweep*7);
+        let energy = Math.max(weight,ripple);
+        let px = col.x + dx * weight * .44 + ripple * col.shift;
+        let py = row + dy * weight * .44 - ripple * 27;
+        for (const wave of waves) {
+          const ax = col.x - wave.x, ay = row - wave.y;
+          const distance = Math.sqrt(ax * ax + ay * ay) || 1;
+          const intensity = (1-wave.t) * Math.max(0,1-Math.abs(distance-490*wave.t)/70);
+          px += ax / distance * intensity * 15;
+          py += ay / distance * intensity * 15;
+          energy = Math.max(energy,intensity);
+        }
+        if (energy <= .01) continue;
+        const margin = Math.max(col.x-bio.right,bio.left-col.x,row-bio.bottom,bio.top-row);
+        const size = 2 + 3.5 * energy;
+        ctx.globalAlpha = energy * .68 * (.23 + .77 * Math.max(0,Math.min(1,margin/60)));
+        ctx.fillRect(px - size / 2,py - size / 2,size,size);
       }
     }
     if (moving || waves.length) schedule();
@@ -177,6 +183,8 @@
     enabled = next;
     if (enabled) {
       resize();
+      if (sweep) schedule();
+      else field.dataset.active = 'false';
     } else {
       cancelAnimationFrame(frame);
       frame = lastTime = strength = 0;
@@ -185,7 +193,8 @@
       studio.style.transform = '';
       orbit.style.transform = '';
       delete field.dataset.active;
-      ctx.clearRect(0, 0, width, height);
+      if (dirty) ctx.clearRect(0, 0, width, height);
+      dirty = null;
     }
   }
 

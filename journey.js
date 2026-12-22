@@ -1,7 +1,7 @@
 // The landscape uses the same 24 x 28 sprite sheet as the ECHO cover.
 (() => {
   const scene = document.querySelector('#journey');
-  const c = scene.getContext('2d');
+  const c = scene.getContext('2d', { alpha: false });
   const sprite = new Image();
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const clamp = v => Math.max(0, Math.min(1, v));
@@ -12,8 +12,10 @@
   // Build each plane once. While scrolling only their offsets and the actor change.
   function build() {
     W = Math.round(scene.clientWidth / scene.clientHeight * H);
-    scene.width = W;
-    scene.height = H;
+    // Keep the pixel grid, but let the scrolling layers move in half-pixel steps.
+    scene.width = W*2;
+    scene.height = H*2;
+    c.setTransform(2,0,0,2,0,0);
     c.imageSmoothingEnabled = false;
     night = document.documentElement.dataset.theme === 'dark';
     const palette = night
@@ -134,13 +136,14 @@
     last = -1;
   }
 
+  const snap = value => Math.round(value*2)/2;
   function render(t) {
     if (t === last) return;
     last = t;
-    for (const {layer,travel} of layers) c.drawImage(layer, -Math.round(travel*t), 0);
+    for (const {layer,travel} of layers) c.drawImage(layer, -snap(travel*t), 0);
     const box = (col,x,y,w,h) => {
       c.fillStyle = col;
-      c.fillRect(Math.round(x), Math.round(y),w,h);
+      c.fillRect(snap(x),snap(y),w,h);
     };
     const run = Math.min(W*.76, 510);
     const runner = W/2 + (t-.5)*run;
@@ -168,7 +171,7 @@
       const frame = jump>3 ? 6 : 2+Math.floor(t*40)%4;
       for (let k=2;k>=0;k--) {
         c.globalAlpha = [1,.32,.13][k];
-        c.drawImage(sprite,frame*24,0,24,28,Math.round(runner)-16-k*6,ground-30-Math.round(jump)+k,32,37);
+        c.drawImage(sprite,frame*24,0,24,28,snap(runner)-16-k*6,ground-30-snap(jump)+k,32,37);
       }
       c.globalAlpha = 1;
     }
@@ -184,8 +187,11 @@
   const runner = document.querySelector('.player');
   const phone = document.querySelector('.phone');
   const rocket = document.querySelector('.exam img');
-  const badges = chips.map(row => [...row.querySelectorAll('span')]);
+  const badgeGroups = chips.map(row => row.querySelector('dd'));
+  const touch = matchMedia('(pointer: coarse)');
   let request = 0, position = scrollY, prevTime = 0, prevHero = -1;
+  let prevTarget = -1, prevSchool = -1;
+  const entryState = [], coverState = [], rowState = [];
   let measurements;
   function measure() {
     if (c && scene.clientHeight && (W !== Math.round(scene.clientWidth / scene.clientHeight * H)
@@ -200,47 +206,63 @@
       heroH: hero.offsetHeight,
       cardTops: cards.map(top), sceneTop: top(scene), sceneH: scene.offsetHeight,
       chipTops: chips.map(el => top(el)), schoolTop: top(school),
-      end: document.documentElement.scrollHeight-innerHeight
+      pageHeight: document.documentElement.scrollHeight,
+      mobile: innerWidth <= 740, height: innerHeight
     };
+    entryState.length = 0;
+    prevTarget = -1;
     queue();
   }
 
   function update(now) {
     request = 0;
-    const target = Math.max(0,scrollY), h = innerHeight, m = measurements;
+    const m = measurements;
+    // Anchor scene timing while a mobile browser's address bar collapses.
+    if (!touch.matches || Math.abs(m.height-innerHeight) > m.height*.25) m.height = innerHeight;
+    const h = m.height;
+    const end = Math.max(m.pageHeight-innerHeight,1);
+    const target = Math.min(end,Math.max(0,scrollY));
     const still = reduced.matches;
     // Ease the artwork between wheel ticks without taking control of native scrolling.
     const delta = target - position;
-    if (still || Math.abs(delta) > h * .45 || Math.abs(delta) < .25) {
+    if (still || Math.abs(delta) > h * .45 || Math.abs(delta) < .55) {
       position = target;
       prevTime = 0;
     } else {
       const elapsed = prevTime ? Math.min(50,now-prevTime) : 16;
-      position += delta * (1 - Math.exp(-elapsed / 54));
+      position += delta * (1 - Math.exp(-elapsed / 38));
       prevTime = now;
       queue();
     }
     const y = position;
-    const page = clamp(target / Math.max(m.end,1));
-    progress.style.transform = 'scaleX(' + page + ')';
+    const page = target / end;
+    if (page !== prevTarget) {
+      progress.style.transform = 'scaleX(' + page + ')';
+      prevTarget = page;
+    }
     const heroT = still ? 0 : clamp(y/m.heroH);
     if (heroT !== prevHero) {
       prevHero = heroT;
       studio.style.rotate = (heroT*12) + 'deg';
       studio.style.scale = 1-heroT*.27;
-      bio.style.transform = 'translateY(' + (heroT*48) + 'px)';
+      bio.style.transform = 'translate3d(0,' + (heroT*48) + 'px,0)';
       hero.dispatchEvent(new CustomEvent('sweep', {detail:heroT}));
     }
-    const mobile = innerWidth <= 740;
+    const mobile = m.mobile;
     cards.forEach((card,i) => {
       const distance = m.cardTops[i] - y;
       // Keep the covers legible on the first screen, then unfold the row as it moves up.
       const entry = still ? 0 : smooth((distance-h*.43)/(h*.6));
-      const side = mobile ? (i%2 ? 1:-1) : i-1;
-      card.style.translate = (side*entry*(mobile?36:32))+'px '+(entry*(mobile?28:20))+'px';
-      card.style.rotate = (side*entry*5)+'deg';
-      card.style.scale = 1-entry*.075;
+      if (entry !== entryState[i]) {
+        entryState[i] = entry;
+        const side = mobile ? (i%2 ? 1:-1) : i-1;
+        card.style.translate = (side*entry*(mobile?36:32))+'px '+(entry*(mobile?28:20))+'px';
+        card.style.rotate = (side*entry*5)+'deg';
+        card.style.scale = 1-entry*.075;
+      }
       const p = still ? .5 : smooth((h-distance)/(h*.9));
+      if (p === coverState[i]) return;
+      coverState[i] = p;
       if (i === 0) runner.style.translate = (p-.5)*610+'% 0';
       if (i === 1) {
         phone.style.translate = '0 '+((.5-p)*18)+'%';
@@ -254,17 +276,19 @@
     }
     chips.forEach((row,i) => {
       const t = still ? 1 : smooth((y+h-m.chipTops[i])/Math.min(235,h*.32));
-      row.style.translate = ((1-t)*48)+'px 0';
-      row.style.opacity = .25+t*.75;
-      for (const [j,badge] of badges[i].entries()) {
-        const lag = (1-t)*(1+j*.4);
-        badge.style.translate = '0 '+(lag*13)+'px';
-        badge.style.rotate = lag*6+'deg';
-      }
+      if (t === rowState[i]) return;
+      rowState[i] = t;
+      row.style.transform = 'translate3d('+((1-t)*48)+'px,0,0)';
+      row.style.opacity = t === 1 ? '' : .25+t*.75;
+      // Move each line as a single surface rather than repainting every chip.
+      badgeGroups[i].style.transform = 'translate3d(0,'+((1-t)*13)+'px,0) rotate('+((1-t)*3)+'deg)';
     });
     const t = still ? 1 : smooth((y+h-m.schoolTop)/Math.min(h*.32,245));
-    school.style.translate = '0 '+(1-t)*42+'px';
-    school.style.opacity = .3+t*.7;
+    if (t !== prevSchool) {
+      prevSchool = t;
+      school.style.translate = '0 '+(1-t)*42+'px';
+      school.style.opacity = t === 1 ? '' : .3+t*.7;
+    }
   }
   function queue() {
     if (!request && !document.hidden) request = requestAnimationFrame(update);
@@ -278,7 +302,13 @@
   new ResizeObserver(measure).observe(document.body);
   new MutationObserver(measure).observe(document.documentElement, {attributes:true,attributeFilter:['data-theme']});
   window.addEventListener('scroll',queue,{passive:true});
-  window.addEventListener('resize',measure);
-  document.addEventListener('visibilitychange',queue);
-  reduced.addEventListener('change',measure);
+  // Mobile browser toolbars resize the viewport even when the layout is unchanged.
+  window.addEventListener('resize',queue);
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) {
+      cancelAnimationFrame(request);
+      request = prevTime = 0;
+    } else queue();
+  });
+  reduced.addEventListener('change',queue);
 })();
