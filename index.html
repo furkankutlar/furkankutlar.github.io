@@ -8,13 +8,14 @@
   <link rel="canonical" href="https://furkankutlar.github.io/">
   <link rel="icon" href="assets/fk.svg" type="image/svg+xml">
   <link rel="preload" href="assets/plus-jakarta-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=2">
   <script>
     try {
       if (localStorage.getItem('fk-theme') === 'dark') document.documentElement.dataset.theme = 'dark';
     } catch {}
   </script>
-  <script src="site.js" defer></script>
+  <script src="site.js?v=2" defer></script>
+  <script src="motion.js" defer></script>
 </head>
 <body id="baslangic">
   <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -44,13 +45,14 @@
         </button>
         <a class="btn contact" href="#iletisim">İletişime geç <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
         <button class="toggle" aria-controls="menu" aria-expanded="false" aria-label="Menü" hidden>
-          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18"/><path d="M3 12h18"/><path d="M3 18h18"/></svg>
         </button>
       </div>
     </div>
   </header>
   <main id="icerik">
     <section class="intro" id="hakkimda" aria-labelledby="isim">
+      <canvas class="field" aria-hidden="true"></canvas>
       <div class="wrap hero">
         <div class="bio">
           <p class="hello"><span aria-hidden="true">👋</span> Merhaba, ben</p>
@@ -58,14 +60,17 @@
           <p class="role">Yazılım Geliştirici</p>
           <p class="about">Elektrik-Elektronik Mühendisliği 2. sınıf öğrencisiyim. <span>Mobil uygulamalar, oyunlar ve web siteleri geliştiriyorum.</span></p>
           <div class="links">
-            <a class="btn primary" href="Furkan-Kutlar-CV.pdf" download>
+            <a class="btn primary" href="Furkan-Kutlar-CV.pdf?v=2" download>
               <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M3 15v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4"/></svg>
               CV’mi indir
             </a>
             <a class="btn secondary" href="https://github.com/furkankutlar"><svg class="icon" aria-hidden="true"><use href="#github"/></svg>GitHub<svg class="icon small" aria-hidden="true"><use href="#arrow"/></svg></a>
           </div>
         </div>
-        <img class="studio" src="assets/studio.webp" width="1536" height="1024" fetchpriority="high" alt="">
+        <div class="studio" aria-hidden="true">
+          <div class="orbit"><i></i><i></i><i></i><i></i></div>
+          <img src="assets/studio.webp" width="1536" height="1024" fetchpriority="high" alt="">
+        </div>
       </div>
     </section>
     <section class="wrap section" id="projeler">
@@ -110,11 +115,13 @@
     </section>
     <section class="wrap section split" id="yetenekler">
       <h2><svg class="pixel" viewBox="0 0 20 16" aria-hidden="true"><path fill="currentColor" d="M5 3h2v2H5v2H3v2h2v2h2v2H5v-2H3V9H1V7h2V5h2zm10 0h-2v2h2v2h2v2h-2v2h-2v2h2v-2h2V9h2V7h-2V5h-2zM11 0h2v4h-1v4h-1v4h-1v4H8v-4h1V8h1V4h1z"/></svg>Yetenekler</h2>
-      <dl>
-        <div><dt>Mobil uygulama</dt><dd>Dart ve Flutter ile oyunlar, TypeScript ve React Native ile iOS ve Android uygulamaları geliştiriyorum.</dd></div>
-        <div><dt>Oyun geliştirme</dt><dd>Unity ve C# ile bir balıkçılık oyununda tekne kontrolü, hava durumu ve balık tutma mekanikleri üzerinde çalışıyorum.</dd></div>
-        <div><dt>Web ve masaüstü</dt><dd>JavaScript, HTML ve CSS ile web siteleri hazırlıyorum. TypeScript, React ve Tauri ile cari hesap ve stok takibi için masaüstü yazılımı geliştiriyorum.</dd></div>
-        <div><dt>Sayısal tasarım</dt><dd>Verilog ile mantık devreleri tasarlayıp simülasyonda test ediyor, Basys 2 FPGA kartı için derliyorum.</dd></div>
+      <dl class="skills">
+        <div><dt>Diller</dt><dd><span>Dart</span><span>TypeScript</span><span>JavaScript</span><span>C#</span><span>SQL</span></dd></div>
+        <div><dt>Mobil geliştirme</dt><dd><span>Flutter</span><span>React Native</span><span>Expo</span></dd></div>
+        <div><dt>Web geliştirme</dt><dd><span>React</span><span>Node.js</span><span>HTML</span><span>CSS</span></dd></div>
+        <div><dt>Oyun ve masaüstü</dt><dd><span>Unity</span><span>Tauri</span></dd></div>
+        <div><dt>Sayısal tasarım</dt><dd><span>Verilog</span><span>FPGA</span><span>Basys 2</span></dd></div>
+        <div><dt>Geliştirme araçları</dt><dd><span>Git</span><span>GitHub</span><span>Supabase</span></dd></div>
       </dl>
     </section>
     <section class="wrap section split" id="egitim">

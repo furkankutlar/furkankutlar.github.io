@@ -4,11 +4,27 @@ const nav = document.querySelector('nav');
 const root = document.documentElement;
 theme.hidden = toggle.hidden = false;
 theme.setAttribute('aria-pressed', root.dataset.theme === 'dark');
-theme.addEventListener('click', () => {
+function swapTheme() {
   const dark = root.dataset.theme !== 'dark';
   root.dataset.theme = dark ? 'dark' : 'light';
   theme.setAttribute('aria-pressed', dark);
   try { localStorage.setItem('fk-theme', root.dataset.theme); } catch {}
+}
+theme.addEventListener('click', () => {
+  if (!document.startViewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    swapTheme();
+    return;
+  }
+  const rect = theme.getBoundingClientRect();
+  const x = rect.left + rect.width / 2;
+  const y = rect.top + rect.height / 2;
+  const r = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+  const transition = document.startViewTransition(swapTheme);
+  transition.ready.then(() => {
+    root.animate({
+      clipPath: [0, r].map(radius => 'circle(' + radius + 'px at ' + x + 'px ' + y + 'px)')
+    }, { duration: 520, easing: 'cubic-bezier(.35,0,.15,1)', pseudoElement: '::view-transition-new(root)' });
+  }, () => {}); // A second toggle can skip a transition before it starts.
 });
 
 function closeMenu() {
