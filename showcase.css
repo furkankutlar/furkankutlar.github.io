@@ -1,82 +1,258 @@
-/* Project viewer */
-article h3 .icon { color: var(--accent); border-radius: 50%; padding: 6px; width: 30px; height: 30px; background: var(--soft) }
-@media (prefers-reduced-motion: no-preference) and (hover:hover) {
-  .projects article:hover h3 .icon { transform: rotate(90deg); color: white; background: #6545df }
-}
-html:has(dialog[open]) { overflow: hidden }
-dialog {
-  position: fixed; margin: auto; padding: 0; border-radius: 22px; border: 1px solid var(--line);
-  width: min(1030px, 93vw); max-width: none; max-height: 90dvh; color: var(--ink);
-  background: var(--page); box-shadow: 0 35px 100px #09062750; overscroll-behavior: contain;
-}
-dialog::backdrop { background: #0c0a25a6; backdrop-filter: blur(9px) }
-@media (scripting: none) {
-  dialog:target { display: block; inset: 0; z-index: 10 }
-  dialog .pager { display: none }
-}
-.dialog-bar, .pager, .destinations { display: flex; align-items: center; gap: 18px }
-.dialog-bar {
-  position: sticky; top: 0; z-index: 1; justify-content: space-between; background: var(--page);
-  padding: 20px 28px; border-bottom: 1px solid var(--line)
-}
-.dialog-bar h2 { font-size: 26px }
-.dismiss, .pager button {
-  display: grid; place-items: center; border-radius: 50%; width: 40px; height: 40px;
-  background: var(--surface); border: 1px solid var(--line); transition: transform .2s var(--ease)
-}
-.dismiss:hover, .pager button:hover { color: var(--accent); border-color: var(--accent) }
-.dismiss:active, .pager button:active { transform: scale(.9) }
-.case { display: grid; align-items: center; grid-template-columns: 56% 1fr; gap: 34px; padding: 30px }
-.case-copy { font-size: 15px }
-.case-copy h3 { font-size: 17px; color: var(--accent); margin-bottom: 10px }
-.case-copy p { color: var(--text); line-height: 1.78 }
-.features { margin: 18px 0; padding-left: 18px; list-style: square; font-size: 14px; font-weight: 650 }
-.features li { padding: 3px 0 }
-.features li::marker { color: var(--accent) }
-.destinations { margin-top: 25px; font-size: 14px; font-weight: 700 }
-.destinations .btn { height: 46px; padding-inline: 18px }
-.destinations .icon { width: 15px }
-.destinations a + a:hover { color: var(--accent) }
-.gallery { min-width: 0 }
-.slides { display: grid; place-items: center; overflow: hidden; border-radius: 14px; background: var(--surface); touch-action: pan-y pinch-zoom }
-.slides img { width: 100%; user-select: none; -webkit-user-drag: none }
-#proje-echo .slides { aspect-ratio: 16/9; background: #101538 }
-#proje-mini-hesap .slides { height: clamp(305px, 47vh, 440px); background: linear-gradient(135deg,#c5f5e0,#88dcb9) }
-#proje-mini-hesap .slides img { height: clamp(268px, 42vh, 393px); width: auto; border-radius: 16px; border: 4px solid #10231d; box-shadow: 0 9px 30px #1c624439 }
-#proje-sinav-kapisi .slides { aspect-ratio: 1250/810; border: 1px solid var(--line) }
-.pager { justify-content: center; margin-top: 15px; font-size: 13px; font-weight: 700; font-variant-numeric: tabular-nums }
-.pager .icon { width: 17px }
-@media (max-width: 900px) {
-  .case { grid-template-columns: 48% 1fr; gap: 22px; padding: 22px }
-}
-@media (max-width: 740px) {
-  dialog { width: min(94vw,520px); max-height: 92dvh; border-radius: 18px }
-  .dialog-bar { padding: 12px 18px }
-  .dialog-bar h2 { font-size: 21px }
-  .case { grid-template-columns: 1fr; gap: 17px; padding: 16px }
-  .case-copy { font-size: 14px }
-  .pager { margin-top: 10px }
-  .features { margin: 12px 0; font-size: 13px }
-  .destinations { margin-top: 16px; flex-wrap: wrap }
-  #proje-mini-hesap .slides { height: min(31dvh, 300px) }
-  #proje-mini-hesap .slides img { height: min(28dvh,270px) }
+/* Cinematic Alternating Project Showcases */
+.showcase-list {
+  display: grid;
+  gap: clamp(64px, 8vw, 120px);
 }
 
-/* The native scroll position is the clock for this scene. */
-#journey:not([hidden]) { display: block; width: 100%; height: clamp(208px, 21vw, 350px); image-rendering: pixelated }
-#journey:not([hidden]) + #yetenekler { border: 0 }
-.reading { position: absolute; bottom: -1px; left: 0; width: 100%; height: 3px; transform-origin: 0 50%; transform: scaleX(0); background: linear-gradient(90deg,#9574ff,#6443eb,#39c6ce) }
-main { overflow: clip }
-@media (prefers-reduced-motion: no-preference) {
-  dialog[open]::backdrop { animation: shade .28s ease-out }
-  .projects article { transform-origin: 50% 80% }
-  .intro .hero { transform-origin: center bottom }
-  .studio { transform-origin: center 65% }
+.showcase-item {
+  display: grid;
+  grid-template-columns: minmax(0, 1.24fr) minmax(0, 0.86fr);
+  gap: clamp(28px, 4.5vw, 68px);
+  align-items: center;
 }
-@keyframes shade { from { opacity: 0 } }
-@media print {
-  #journey, .reading, dialog { display: none !important }
+.showcase-item.is-flipped {
+  grid-template-columns: minmax(0, 0.86fr) minmax(0, 1.24fr);
 }
-@media (pointer: coarse) {
-  dialog::backdrop { backdrop-filter: none; background: #0c0a25bd }
+.showcase-item.is-flipped .visual-frame { order: 2 }
+.showcase-item.is-flipped .item-copy { order: 1 }
+
+/* 3D Tilt + Specular Glint Visual Frame */
+.visual-frame {
+  position: relative; overflow: hidden;
+  border-radius: 26px;
+  aspect-ratio: 16 / 10.5;
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  box-shadow: var(--shadow-frame), inset 0 1px 0 var(--rim);
+  display: grid; place-items: center;
+  transform-style: preserve-3d;
+  transform: perspective(1000px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform .5s var(--ease), border-color .25s, box-shadow .35s;
+}
+.visual-frame:hover { border-color: var(--accent) }
+
+.frame-glint {
+  position: absolute; inset: 0; z-index: 4; pointer-events: none;
+  opacity: 0; transition: opacity .35s ease;
+  background: radial-gradient(460px circle at var(--gx, 50%) var(--gy, 50%), rgba(255, 255, 255, 0.14), transparent 60%);
+}
+:root[data-theme="light"] .frame-glint {
+  background: radial-gradient(460px circle at var(--gx, 50%) var(--gy, 50%), rgba(255, 255, 255, 0.45), transparent 60%);
+}
+.visual-frame:hover .frame-glint { opacity: 1 }
+
+/* ECHO Visual (Clean Atmospheric Citadel Cover — Zero Clutter) */
+.frame-echo { background: #070b14 }
+.frame-photo {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: cover; object-position: center 42%;
+  filter: saturate(1.08) contrast(1.04);
+  transition: transform .8s var(--ease), filter .6s var(--ease);
+}
+.frame-scrim {
+  position: absolute; inset: 0; z-index: 1;
+  background:
+    radial-gradient(ellipse 68% 58% at 50% 48%, rgba(6, 10, 22, 0.14), rgba(5, 8, 18, 0.62)),
+    linear-gradient(180deg, rgba(6, 10, 22, 0.08) 0%, rgba(5, 8, 18, 0.56) 100%);
+}
+.echo-overlay {
+  position: relative; z-index: 2; width: 100%; height: 100%;
+  display: grid; place-items: center; padding: 24px;
+}
+.echo-lockup {
+  display: flex; flex-direction: column; align-items: center; gap: 14px;
+  transition: transform .65s var(--ease);
+}
+.echo-mark {
+  width: clamp(148px, 24vw, 240px); max-width: 62%;
+  fill: #f0f7ff;
+  filter: drop-shadow(0 8px 28px rgba(102, 182, 255, 0.42)) drop-shadow(0 2px 8px rgba(0, 0, 0, 0.72));
+}
+.echo-sub {
+  font-size: 11px; font-weight: 700; letter-spacing: .38em;
+  padding-left: .38em; text-transform: uppercase;
+  color: rgba(226, 241, 255, 0.86);
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.75);
+}
+
+/* Mini Hesap Studio Visual */
+.frame-mini {
+  background: linear-gradient(145deg, #0e141c 0%, #13222b 58%, #0e1922 100%);
+}
+:root[data-theme="light"] .frame-mini {
+  background: linear-gradient(145deg, #e0edf8 0%, #cbe0f2 58%, #d7eae9 100%);
+}
+.mini-stage {
+  position: relative; width: 78%; height: 84%;
+  display: flex; align-items: center; justify-content: center;
+}
+.mini-shot {
+  position: absolute; height: 90%; width: auto;
+  border-radius: 20px; border: 4px solid #12171e;
+  box-shadow: 0 24px 54px rgba(0, 0, 0, 0.42);
+  transition: transform .65s var(--ease);
+}
+:root[data-theme="light"] .mini-shot {
+  box-shadow: 0 22px 48px rgba(15, 32, 68, 0.20);
+}
+.mini-shot.back { transform: translate(-24%, 4%) rotate(-6deg) scale(.92); opacity: .90 }
+.mini-shot.front { transform: translate(20%, -2%) rotate(4deg); z-index: 2 }
+
+/* Sınav Kapısı Studio Visual */
+.frame-exam {
+  background: linear-gradient(145deg, #10141f 0%, #172136 100%);
+  padding: 6.5%;
+}
+:root[data-theme="light"] .frame-exam {
+  background: linear-gradient(145deg, #e1eaf9 0%, #ccdcf7 100%);
+}
+.exam-stage {
+  width: 100%; border-radius: 14px; overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 24px 54px rgba(0, 0, 0, 0.42);
+  transition: transform .65s var(--ease);
+}
+:root[data-theme="light"] .exam-stage {
+  border-color: rgba(15, 28, 54, 0.11);
+  box-shadow: 0 22px 48px rgba(15, 32, 68, 0.16);
+}
+.exam-shot { width: 100%; display: block }
+
+@media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
+  .visual-frame:hover .frame-photo { transform: scale(1.055); filter: saturate(1.14) contrast(1.06) }
+  .visual-frame:hover .echo-lockup { transform: translateY(-4px) scale(1.035) }
+  .visual-frame:hover .mini-shot.back { transform: translate(-30%, 2%) rotate(-9deg) scale(.94) }
+  .visual-frame:hover .mini-shot.front { transform: translate(24%, -5%) rotate(2deg) scale(1.03) }
+  .visual-frame:hover .exam-stage { transform: translateY(-5px) scale(1.02) }
+}
+
+/* Item Copy */
+.item-kind {
+  display: inline-block; font-size: 13px; font-weight: 640;
+  color: var(--accent); margin-bottom: 10px;
+}
+.item-copy h3 {
+  font-size: clamp(28px, 2.8vw, 38px);
+  font-weight: 760; letter-spacing: -.035em; line-height: 1.12;
+  color: var(--ink);
+}
+.item-copy h3 a { transition: color .2s }
+.item-copy h3 a:hover { color: var(--accent) }
+.item-copy p {
+  margin-top: 14px; font-size: 16px; line-height: 1.72; color: var(--text);
+}
+
+.item-meta {
+  margin-top: 24px; display: flex; flex-direction: column; gap: 18px;
+}
+.stack-line {
+  font-size: 13.5px; font-weight: 600; color: var(--muted);
+}
+.item-actions {
+  display: flex; align-items: center; flex-wrap: wrap; gap: 14px;
+}
+
+/* Minimalist Gallery Modal */
+html:has(dialog[open]) { overflow: hidden }
+dialog {
+  position: fixed; margin: auto; padding: 0;
+  border-radius: 26px; border: 1px solid var(--line-strong);
+  width: min(1020px, 93vw); max-width: none; max-height: 90dvh;
+  color: var(--ink); background: var(--bg);
+  box-shadow: 0 40px 120px rgba(0, 0, 0, 0.62);
+  overscroll-behavior: contain;
+}
+dialog::backdrop { background: rgba(15, 24, 42, 0.42); backdrop-filter: blur(14px) }
+:root[data-theme="dark"] dialog::backdrop { background: rgba(5, 7, 12, 0.76) }
+
+.dialog-bar {
+  position: sticky; top: 0; z-index: 3;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 18px 26px;
+  background: var(--bg); border-bottom: 1px solid var(--line);
+}
+.dialog-bar h2 { font-size: clamp(20px, 2vw, 25px) }
+
+.dismiss, .pager > button {
+  display: grid; place-items: center; border-radius: 50%;
+  width: 38px; height: 38px;
+  background: var(--surface); border: 1px solid var(--line);
+  color: var(--ink); transition: border-color .2s, color .2s, transform .2s var(--ease);
+}
+.dismiss:hover, .pager > button:hover { border-color: var(--accent); color: var(--accent) }
+.dismiss:active, .pager > button:active { transform: scale(.92) }
+
+.case {
+  display: grid; grid-template-columns: 56% 1fr;
+  gap: 32px; padding: 28px; align-items: start;
+}
+.gallery { min-width: 0 }
+.slides {
+  display: grid; place-items: center; overflow: hidden;
+  border-radius: 18px; background: var(--surface);
+  border: 1px solid var(--line); touch-action: pan-y pinch-zoom;
+}
+.slides img { width: 100%; user-select: none; -webkit-user-drag: none }
+#proje-echo .slides { aspect-ratio: 16 / 9; background: #070b14 }
+#proje-mini-hesap .slides {
+  height: clamp(300px, 46vh, 430px);
+  background: linear-gradient(145deg, #0e141c, #13222b);
+}
+:root[data-theme="light"] #proje-mini-hesap .slides {
+  background: linear-gradient(145deg, #ebf2f8, #dce9f5);
+}
+#proje-mini-hesap .slides img {
+  height: clamp(260px, 40vh, 385px); width: auto;
+  border-radius: 16px; border: 4px solid #12171e;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.34);
+}
+#proje-sinav-kapisi .slides { aspect-ratio: 1250 / 810 }
+
+.gallery-bar {
+  margin-top: 14px; display: flex; align-items: center;
+  justify-content: space-between; flex-wrap: wrap; gap: 12px;
+}
+.slide-caption { font-size: 13.5px; font-weight: 560; color: var(--text) }
+.pager {
+  display: flex; align-items: center; gap: 10px;
+  font-size: 12.5px; font-weight: 640; color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.pager-dots { display: flex; align-items: center; gap: 6px }
+.pager-dot {
+  width: 7px; height: 7px; border-radius: 99px;
+  background: var(--line-strong); border: 0; padding: 0; cursor: pointer;
+  transition: width .24s var(--ease), background-color .2s;
+}
+.pager-dot.is-active { width: 20px; background: var(--accent) }
+
+.case-copy h3 { font-size: 15px; font-weight: 660; color: var(--accent); margin-bottom: 10px }
+.case-copy p { font-size: 15px; line-height: 1.74; color: var(--text) }
+.features {
+  margin: 18px 0 20px; padding: 0; list-style: none;
+  display: grid; gap: 9px; font-size: 14.5px; color: var(--ink);
+}
+.features li { position: relative; padding-left: 16px; line-height: 1.55 }
+.features li::before {
+  content: ''; position: absolute; left: 0; top: 9px;
+  width: 5px; height: 5px; border-radius: 50%; background: var(--accent);
+}
+.case-stack {
+  font-size: 13px; font-weight: 600; color: var(--muted);
+  padding-top: 14px; border-top: 1px solid var(--line);
+}
+.destinations { margin-top: 22px; display: flex; align-items: center; flex-wrap: wrap; gap: 10px }
+
+@media (max-width: 960px) {
+  .showcase-item, .showcase-item.is-flipped { grid-template-columns: 1fr; gap: 24px }
+  .showcase-item.is-flipped .visual-frame,
+  .showcase-item.is-flipped .item-copy { order: initial }
+  .case { grid-template-columns: 1fr; padding: 20px; gap: 20px }
+}
+
+@media (max-width: 640px) {
+  .visual-frame { border-radius: 20px }
+  .gallery-bar { flex-direction: column; align-items: center; text-align: center }
+  #proje-mini-hesap .slides { height: min(32dvh, 290px) }
+  #proje-mini-hesap .slides img { height: min(28dvh, 255px) }
 }

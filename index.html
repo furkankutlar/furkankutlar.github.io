@@ -1,241 +1,428 @@
 <!doctype html>
-<html lang="tr">
+<html lang="tr" data-lang="tr">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Furkan Kutlar | Yazılım Geliştirici</title>
-  <meta name="description" content="Furkan Kutlar, Elektrik-Elektronik Mühendisliği öğrencisi ve yazılım geliştirici. ECHO, Mini Hesap ve Sınav Kapısı projelerim, kullandığım teknolojiler ve özgeçmişim.">
+  <title>Furkan Kutlar — Yazılım Geliştirici</title>
+  <meta name="description" content="Furkan Kutlar, Elektrik-Elektronik Mühendisliği öğrencisi ve yazılım geliştirici. ECHO, Mini Hesap ve Sınav Kapısı projelerim ve özgeçmişim.">
+  <meta name="theme-color" content="#08090c">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://furkankutlar.github.io/">
+  <meta property="og:title" content="Furkan Kutlar — Yazılım Geliştirici">
+  <meta property="og:description" content="Elektrik-Elektronik Mühendisliği öğrencisi ve yazılım geliştirici. ECHO, Mini Hesap ve Sınav Kapısı projelerim ve özgeçmişim.">
+  <meta property="og:image" content="https://furkankutlar.github.io/assets/citadel.webp">
   <link rel="canonical" href="https://furkankutlar.github.io/">
-  <link rel="icon" href="assets/fk.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/fk.svg?v=9" type="image/svg+xml">
   <link rel="preload" href="assets/plus-jakarta-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=4">
+  <link rel="stylesheet" href="style.css?v=9">
+  <link rel="stylesheet" href="showcase.css?v=9">
   <script>
     try {
-      if (localStorage.getItem('fk-theme') === 'dark') document.documentElement.dataset.theme = 'dark';
+      var st = localStorage.getItem('fk-theme');
+      var sys = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      document.documentElement.dataset.theme = (st === 'dark' || st === 'light') ? st : sys;
+      var sl = localStorage.getItem('fk-lang');
+      if (sl === 'en' || sl === 'tr') {
+        document.documentElement.lang = sl;
+        document.documentElement.dataset.lang = sl;
+      }
     } catch {}
   </script>
-  <script src="site.js?v=4" defer></script>
-  <script src="motion.js?v=4" defer></script>
-  <script src="projects.js" defer></script>
-  <script src="journey.js?v=4" defer></script>
-  <link rel="stylesheet" href="showcase.css?v=4">
+  <script src="site.js?v=9" defer></script>
+  <script src="hero-scene.js?v=9" defer></script>
+  <script src="projects.js?v=9" defer></script>
 </head>
 <body id="baslangic">
   <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
-    <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
-    <symbol id="mail" viewBox="0 0 24 24"><rect x="2" y="4.5" width="20" height="15" rx="3"/><path d="m3 6 9 7 9-7"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M6 18 18 6M8 6h10v10"/></symbol>
+    <symbol id="download" viewBox="0 0 24 24"><path d="M12 4v12m-4.5-4.5L12 16l4.5-4.5M5 19h14"/></symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path d="m4.5 12.5 5 5 10-11"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
     <symbol id="github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .7a11.6 11.6 0 0 0-3.67 22.6c.58.1.79-.25.79-.56l-.01-2.16c-3.23.7-3.91-1.37-3.91-1.37-.53-1.34-1.29-1.69-1.29-1.69-1.05-.72.08-.71.08-.71 1.17.08 1.78 1.2 1.78 1.2 1.04 1.77 2.72 1.26 3.38.96.1-.75.4-1.26.74-1.55-2.58-.29-5.29-1.29-5.29-5.73 0-1.27.45-2.3 1.2-3.12-.12-.29-.52-1.47.12-3.07 0 0 .98-.31 3.19 1.19a11.08 11.08 0 0 1 5.81 0c2.21-1.5 3.18-1.19 3.18-1.19.64 1.6.24 2.78.12 3.07.74.82 1.19 1.85 1.19 3.12 0 4.45-2.71 5.43-5.3 5.72.42.36.79 1.07.79 2.16l-.01 3.17c0 .31.21.67.8.56A11.6 11.6 0 0 0 12 .7Z"/></symbol>
   </svg>
-  <a class="skip" href="#icerik">İçeriğe geç</a>
-  <header>
-    <div class="wrap bar">
-      <a class="brand" aria-label="Furkan Kutlar, başa dön" href="#baslangic">
-        <svg viewBox="0 0 36 14" aria-hidden="true">
-          <path fill="var(--accent)" d="M5 2h2v2H5v2H3v2h2v2h2v2H5v-2H3V8H1V6h2V4h2zm26 0h-2v2h2v2h2v2h-2v2h-2v2h2v-2h2V8h2V6h-2V4h-2z"/>
-          <path fill="currentColor" d="M9 1h8v2.5h-5v2.3h4V8h-4v5H9zm10 0h3v4.5h1.5V3H25V1h3v3h-2v2h-1.5v2H26v2h2v3h-3v-2h-1.5V8.5H22V13h-3z"/>
-        </svg>
+
+  <a class="skip" href="#icerik" data-i18n="skip">İçeriğe geç</a>
+
+  <!-- Floating Minimal Glass Header -->
+  <header class="nav-shell">
+    <div class="nav-island">
+      <a class="brand" href="#baslangic" aria-label="Furkan Kutlar, başa dön" data-i18n-aria="brandAria">
+        <span class="brand-monogram" aria-hidden="true">FK</span>
       </a>
-      <nav id="menu" aria-label="Ana menü">
-        <a href="#hakkimda" aria-current="location">Hakkımda</a>
-        <a href="#projeler">Projeler</a>
-        <a href="#yetenekler">Yetenekler</a>
-        <a href="#egitim">Eğitim</a>
+
+      <nav id="menu" aria-label="Ana menü" data-i18n-aria="navAria">
+        <a href="#projeler" data-i18n="navProjects">Projeler</a>
+        <a href="#hakkimda" data-i18n="navAbout">Hakkımda</a>
+        <a href="#iletisim" data-i18n="navContact">İletişim</a>
       </nav>
-      <div class="actions">
-        <button class="theme" aria-label="Koyu tema" aria-pressed="false" hidden>
+
+      <div class="nav-controls">
+        <div class="lang-pill" role="group" aria-label="Dil seçimi" data-i18n-aria="langAria">
+          <button type="button" data-set-lang="tr" aria-pressed="true">TR</button>
+          <button type="button" data-set-lang="en" aria-pressed="false">EN</button>
+        </div>
+
+        <button type="button" class="icon-btn theme" aria-label="Tema değiştir" data-i18n-aria="themeAria" aria-pressed="false" hidden>
           <svg class="icon moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/></svg>
           <svg class="icon sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
         </button>
-        <a class="btn contact" href="#iletisim">İletişime geç <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
-        <button class="toggle" aria-controls="menu" aria-expanded="false" aria-label="Menü" hidden>
-          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18"/><path d="M3 12h18"/><path d="M3 18h18"/></svg>
+
+        <button type="button" class="icon-btn toggle" aria-controls="menu" aria-expanded="false" aria-label="Menü" data-i18n-aria="menuAria" hidden>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16"/><path d="M4 16h16"/></svg>
         </button>
       </div>
     </div>
-    <span class="reading" aria-hidden="true"></span>
   </header>
+
   <main id="icerik">
-    <section class="intro" id="hakkimda" aria-labelledby="isim">
-      <canvas class="field" aria-hidden="true"></canvas>
-      <div class="wrap hero">
-        <div class="bio">
-          <p class="hello"><span aria-hidden="true">👋</span> Merhaba, ben</p>
-          <h1 id="isim">Furkan Kutlar<span>.</span></h1>
-          <p class="role">Yazılım Geliştirici</p>
-          <p class="about">Elektrik-Elektronik Mühendisliği 2. sınıf öğrencisiyim. <span>Mobil uygulamalar, oyunlar ve web siteleri geliştiriyorum.</span></p>
-          <div class="links">
-            <a class="btn primary" href="Furkan-Kutlar-CV.pdf?v=2" download>
-              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M3 15v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4"/></svg>
-              CV’mi indir
-            </a>
-            <a class="btn secondary" href="https://github.com/furkankutlar"><svg class="icon" aria-hidden="true"><use href="#github"/></svg>GitHub<svg class="icon small" aria-hidden="true"><use href="#arrow"/></svg></a>
-          </div>
-        </div>
-        <div class="studio" aria-hidden="true">
-          <div class="orbit"><i></i><i></i><i></i><i></i></div>
-          <img src="assets/studio.webp" width="1536" height="1024" fetchpriority="high" alt="">
+    <!-- Full-Viewport Cinematic Hero with Real-Time WebGL Liquid-Light Shader -->
+    <section class="hero" aria-labelledby="isim">
+      <canvas id="aurora-canvas" class="hero-canvas" aria-hidden="true"></canvas>
+      <div class="hero-fade" aria-hidden="true"></div>
+
+      <div class="wrap hero-inner">
+        <p class="eyebrow" data-i18n="heroEyebrow">Elektrik-Elektronik Mühendisliği · Yazılım Geliştirici</p>
+
+        <h1 id="isim" class="hero-name">
+          <span class="mask-line"><span>Furkan</span></span>
+          <span class="mask-line"><span>Kutlar</span></span>
+        </h1>
+
+        <p class="hero-lead" data-i18n="heroLead">
+          Mobil uygulamalar, oyunlar ve web ürünleri geliştiriyorum. Üniversitede sayısal devre tasarımı ve FPGA üzerine çalışıyorum.
+        </p>
+
+        <div class="hero-cta">
+          <a class="pill primary magnetic" href="Furkan-Kutlar-CV.pdf?v=2" download>
+            <svg class="icon" aria-hidden="true"><use href="#download"/></svg>
+            <span data-i18n="ctaCv">CV’mi indir</span>
+          </a>
+          <a class="pill secondary magnetic" href="#projeler">
+            <span data-i18n="ctaProjects">Projeleri incele</span>
+          </a>
+          <a class="text-link" href="https://github.com/furkankutlar" target="_blank" rel="noopener noreferrer">
+            <svg class="icon" aria-hidden="true"><use href="#github"/></svg>
+            <span>GitHub</span>
+            <svg class="icon sm" aria-hidden="true"><use href="#arrow"/></svg>
+          </a>
         </div>
       </div>
+
+      <a class="scroll-cue" href="#projeler" aria-label="Projelere in" data-i18n-aria="scrollCueAria">
+        <span class="scroll-line" aria-hidden="true"></span>
+      </a>
     </section>
+
+    <!-- Selected Projects: Clean Cinematic Showcases with Smooth Depth & Hover Tilt -->
     <section class="wrap section" id="projeler">
-      <h2>
-        <svg class="pixel" viewBox="0 0 20 18" aria-hidden="true"><path fill="currentColor" d="M1 1h7v1h2v1h8v1h1v3h1v3h-1v3h-1v3h-1v1H1v-1H0V2h1z"/><path fill="#c8baff" d="M2 3h5v1h2v1h8v1H4v1H3v3H2z"/><path fill="#a68aff" d="M5 8h13v1h-1v3h-1v3H3v-2h1v-3h1z"/><path fill="#e6dfff" d="M5 8h13v1H5z"/></svg>
-        Seçili projeler
-      </h2>
-      <div class="projects">
-        <article>
-          <div class="cover echo" aria-hidden="true">
-            <svg viewBox="0 0 139 30" class="echo-logo">
-              <path fill-rule="evenodd" d="M0 0h30v6H8v6h18v6H8v6h22v6H0zM38 0h27v6H42v18h23v6H38v-3h-4V3h4zM70 0h8v12h15V0h8v30h-8V18H78v12h-8zM110 0h25v3h4v24h-4v3h-25v-3h-4V3h4zM114 6v18h17V6z"/>
-            </svg>
-            <span class="player"></span>
-          </div>
-          <div class="details">
-            <h3><a href="#proje-echo" aria-haspopup="dialog">ECHO <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M12 4v16"/></svg></a></h3>
-            <p>Bu platform oyununda zamanı geri sarıp kendi kopyanla bulmacaları çözüyorsun. Kopyanın önceki hareketlerini tekrarlamasını sağlayan sistemi geliştirdim.</p>
-            <ul class="tags"><li>Dart</li><li>Flutter</li></ul>
+      <div class="section-intro reveal">
+        <h2 data-i18n="titleProjects">Seçili Projeler</h2>
+        <p data-i18n="subProjects">Tasarlayıp yayına aldığım mobil oyun, uygulama ve web projeleri.</p>
+      </div>
+
+      <div class="showcase-list">
+        <!-- ECHO -->
+        <article class="showcase-item reveal">
+          <a class="visual-frame frame-echo tilt-surface" href="#proje-echo" aria-haspopup="dialog" aria-label="ECHO detaylarını aç" data-i18n-aria="echoOpenAria">
+            <img class="frame-photo" src="assets/citadel.webp" alt="ECHO saat kulesi silüeti">
+            <div class="frame-scrim" aria-hidden="true"></div>
+            <div class="echo-overlay" aria-hidden="true">
+              <div class="echo-lockup">
+                <svg viewBox="0 0 139 30" class="echo-mark">
+                  <path fill-rule="evenodd" d="M0 0h30v6H8v6h18v6H8v6h22v6H0zM38 0h27v6H42v18h23v6H38v-3h-4V3h4zM70 0h8v12h15V0h8v30h-8V18H78v12h-8zM110 0h25v3h4v24h-4v3h-25v-3h-4V3h4zM114 6v18h17V6z"/>
+                </svg>
+                <span class="echo-sub" data-i18n="echoCoverSub">ZAMAN DÖNGÜSÜ</span>
+              </div>
+            </div>
+            <div class="frame-glint" aria-hidden="true"></div>
+          </a>
+
+          <div class="item-copy">
+            <span class="item-kind" data-i18n="echoKind">Mobil Oyun · App Store</span>
+            <h3><a href="#proje-echo" aria-haspopup="dialog">ECHO</a></h3>
+            <p data-i18n="echoDesc">Zamanı geri sardığında geçmiş hareketlerini bir kopyanın yeniden oynattığı 2B bilim-kurgu platform oyunu. Hareket kayıt ve zaman döngüsü sistemini geliştirdim.</p>
+            <div class="item-meta">
+              <span class="stack-line">Dart · Flutter</span>
+              <div class="item-actions">
+                <a class="pill sm secondary" href="#proje-echo" aria-haspopup="dialog" data-i18n="btnInspect">İncele</a>
+                <a class="text-link" href="https://apps.apple.com/tr/app/echo-zaman-d%C3%B6ng%C3%BCs%C3%BC/id6843800962" target="_blank" rel="noopener noreferrer">
+                  <span data-i18n="echoCta">App Store</span>
+                  <svg class="icon sm" aria-hidden="true"><use href="#arrow"/></svg>
+                </a>
+              </div>
+            </div>
           </div>
         </article>
-        <article>
-          <div class="cover mini" aria-hidden="true">
-            <div class="app-logo"><img src="assets/mini-icon.png" alt="">Mini Hesap</div>
-            <div class="phone"><img src="assets/mini-hesap.png" alt=""></div>
-          </div>
-          <div class="details">
-            <h3><a href="#proje-mini-hesap" aria-haspopup="dialog">Mini Hesap <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M12 4v16"/></svg></a></h3>
-            <p>Esnafın alış ve satışlarını çevrimdışı kaydedebildiği bir mobil defter geliştirdim. Uygulama darayı düşerek net ağırlığı ve tutarı hesaplıyor, PDF fiş oluşturuyor.</p>
-            <ul class="tags"><li>TypeScript</li><li>React Native</li><li>Expo</li></ul>
+
+        <!-- Mini Hesap -->
+        <article class="showcase-item is-flipped reveal">
+          <a class="visual-frame frame-mini tilt-surface" href="#proje-mini-hesap" aria-haspopup="dialog" aria-label="Mini Hesap detaylarını aç" data-i18n-aria="miniOpenAria">
+            <div class="mini-stage" aria-hidden="true">
+              <img class="mini-shot back" src="assets/mini-report.png" alt="">
+              <img class="mini-shot front" src="assets/mini-hesap.png" alt="">
+            </div>
+            <div class="frame-glint" aria-hidden="true"></div>
+          </a>
+
+          <div class="item-copy">
+            <span class="item-kind" data-i18n="miniKind">Mobil &amp; Web Uygulaması</span>
+            <h3><a href="#proje-mini-hesap" aria-haspopup="dialog">Mini Hesap</a></h3>
+            <p data-i18n="miniDesc">Esnafın alış ve satışlarını çevrimdışı kaydedebildiği mobil defter. Brüt ağırlıktan darayı düşerek net ağırlık ve tutarı hesaplıyor, PDF fiş ve CSV raporu oluşturuyor.</p>
+            <div class="item-meta">
+              <span class="stack-line">TypeScript · React Native · Expo</span>
+              <div class="item-actions">
+                <a class="pill sm secondary" href="#proje-mini-hesap" aria-haspopup="dialog" data-i18n="btnInspect">İncele</a>
+                <a class="text-link" href="https://minihesap.vercel.app/" target="_blank" rel="noopener noreferrer">
+                  <span data-i18n="miniCta">Uygulamayı aç</span>
+                  <svg class="icon sm" aria-hidden="true"><use href="#arrow"/></svg>
+                </a>
+              </div>
+            </div>
           </div>
         </article>
-        <article>
-          <div class="cover exam" aria-hidden="true"><img src="assets/flight.svg" alt=""></div>
-          <div class="details">
-            <h3><a href="#proje-sinav-kapisi" aria-haspopup="dialog">Sınav Kapısı <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M12 4v16"/></svg></a></h3>
-            <p>Öğrenciler için açıklamalı testler ve süreli deneme sınavları hazırladım. Öğrenciler yanlış cevapladıkları soruları kaydedip tekrar çözebiliyor.</p>
-            <ul class="tags"><li>JavaScript</li><li>HTML</li><li>CSS</li></ul>
+
+        <!-- Sınav Kapısı -->
+        <article class="showcase-item reveal">
+          <a class="visual-frame frame-exam tilt-surface" href="#proje-sinav-kapisi" aria-haspopup="dialog" aria-label="Sınav Kapısı detaylarını aç" data-i18n-aria="examOpenAria">
+            <div class="exam-stage" aria-hidden="true">
+              <img class="exam-shot" src="assets/sinav-home.webp" alt="Sınav Kapısı arayüzü">
+            </div>
+            <div class="frame-glint" aria-hidden="true"></div>
+          </a>
+
+          <div class="item-copy">
+            <span class="item-kind" data-i18n="examKind">Eğitim Web Platformu</span>
+            <h3><a href="#proje-sinav-kapisi" aria-haspopup="dialog">Sınav Kapısı</a></h3>
+            <p data-i18n="examDesc">Öğrenciler için açıklamalı testler, süreli deneme sınavları ve PDF test aracı. Yanlış cevaplanan soruları kaydedip tekrar çözme akışını tasarladım.</p>
+            <div class="item-meta">
+              <span class="stack-line">JavaScript · HTML · CSS</span>
+              <div class="item-actions">
+                <a class="pill sm secondary" href="#proje-sinav-kapisi" aria-haspopup="dialog" data-i18n="btnInspect">İncele</a>
+                <a class="text-link" href="https://sinavkapisi.com/" target="_blank" rel="noopener noreferrer">
+                  <span data-i18n="examCta">Siteye git</span>
+                  <svg class="icon sm" aria-hidden="true"><use href="#arrow"/></svg>
+                </a>
+              </div>
+            </div>
           </div>
         </article>
       </div>
     </section>
-    <canvas id="journey" aria-hidden="true" hidden></canvas>
-    <section class="wrap section split" id="yetenekler">
-      <h2><svg class="pixel" viewBox="0 0 20 16" aria-hidden="true"><path fill="currentColor" d="M5 3h2v2H5v2H3v2h2v2h2v2H5v-2H3V9H1V7h2V5h2zm10 0h-2v2h2v2h2v2h-2v2h-2v2h2v-2h2V9h2V7h-2V5h-2zM11 0h2v4h-1v4h-1v4h-1v4H8v-4h1V8h1V4h1z"/></svg>Yetenekler</h2>
-      <dl class="skills">
-        <div><dt>Diller</dt><dd><span>Dart</span><span>TypeScript</span><span>JavaScript</span><span>C#</span><span>SQL</span></dd></div>
-        <div><dt>Mobil geliştirme</dt><dd><span>Flutter</span><span>React Native</span><span>Expo</span></dd></div>
-        <div><dt>Web geliştirme</dt><dd><span>React</span><span>Node.js</span><span>HTML</span><span>CSS</span></dd></div>
-        <div><dt>Oyun ve masaüstü</dt><dd><span>Unity</span><span>Tauri</span></dd></div>
-        <div><dt>Sayısal tasarım</dt><dd><span>Verilog</span><span>FPGA</span><span>Basys 2</span></dd></div>
-        <div><dt>Geliştirme araçları</dt><dd><span>Git</span><span>GitHub</span><span>Supabase</span></dd></div>
-      </dl>
-    </section>
-    <section class="wrap section split" id="egitim">
-      <h2><svg class="pixel" viewBox="0 0 20 18" aria-hidden="true"><path fill="currentColor" d="M8 1h4v1h3v1h3v1h2v2h-2v1h-3v1h-3v1H8V8H5V7H2V6H0V4h2V3h3V2h3zM3 9h2v1h3v1h4v-1h3V9h2v5h-3v1H6v-1H3zm15-1h2v7h-2z"/></svg>Eğitim</h2>
-      <div class="school">
-        <h3>Adana Alparslan Türkeş Bilim ve Teknoloji Üniversitesi</h3>
-        <p>Elektrik-Elektronik Mühendisliği (İngilizce)</p>
-        <p>2. sınıf öğrencisi</p>
+
+    <!-- About, Skills & Education: Calm, Breathable Minimalism -->
+    <section class="wrap section divider" id="hakkimda">
+      <div class="about-grid">
+        <div class="about-col reveal">
+          <h2 data-i18n="titleSkills">Yetenekler</h2>
+          <dl class="spec-list">
+            <div>
+              <dt data-i18n="skillCat1">Diller</dt>
+              <dd><span>Dart</span><span>TypeScript</span><span>JavaScript</span><span>C#</span><span>SQL</span></dd>
+            </div>
+            <div>
+              <dt data-i18n="skillCat2">Mobil</dt>
+              <dd><span>Flutter</span><span>React Native</span><span>Expo</span></dd>
+            </div>
+            <div>
+              <dt data-i18n="skillCat3">Web</dt>
+              <dd><span>React</span><span>Node.js</span><span>HTML</span><span>CSS</span></dd>
+            </div>
+            <div>
+              <dt data-i18n="skillCat4">Oyun &amp; Masaüstü</dt>
+              <dd><span>Unity</span><span>Tauri</span></dd>
+            </div>
+            <div>
+              <dt data-i18n="skillCat5">Sayısal Tasarım</dt>
+              <dd><span>Verilog</span><span>FPGA</span><span>Basys 2</span></dd>
+            </div>
+            <div>
+              <dt data-i18n="skillCat6">Araçlar</dt>
+              <dd><span>Git</span><span>GitHub</span><span>Supabase</span></dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="about-col edu-col reveal">
+          <h2 data-i18n="titleEdu">Eğitim</h2>
+          <div class="edu-block">
+            <span class="edu-year" data-i18n="eduYear">Lisans · 2. Sınıf</span>
+            <h3>Adana Alparslan Türkeş Bilim ve Teknoloji Üniversitesi</h3>
+            <p class="edu-dept" data-i18n="eduDept">Elektrik-Elektronik Mühendisliği (İngilizce)</p>
+            <p class="edu-summary" data-i18n="eduSummary">Sayısal devre tasarımı ve FPGA geliştirme çalışmalarını mobil, oyun ve web yazılım pratiğimle bir arada yürütüyorum.</p>
+          </div>
+        </div>
       </div>
     </section>
   </main>
-  <footer id="iletisim">
-    <div class="wrap">
-      <div class="reach">
-        <div>
-          <h2>İletişim</h2>
-          <a class="email" href="mailto:furkan_kutlar@outlook.com"><svg class="icon" aria-hidden="true"><use href="#mail"/></svg>furkan_kutlar@outlook.com</a>
-        </div>
-        <div class="policy"><strong>ECHO</strong><a href="echo/">Destek</a><a href="echo/privacy-policy.html">Gizlilik politikası</a></div>
-        <div class="policy"><strong>Mini Hesap</strong><a href="minihesap/">Destek</a><a href="minihesap/privacy-policy.html">Gizlilik politikası</a></div>
+
+  <!-- Clean Minimal Contact & Footer -->
+  <footer id="iletisim" class="wrap footer divider">
+    <div class="contact-block reveal">
+      <span class="contact-kicker" data-i18n="titleContact">İletişim</span>
+      <a class="contact-email" href="mailto:furkan_kutlar@outlook.com">
+        <span>furkan_kutlar@outlook.com</span>
+        <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg>
+      </a>
+
+      <div class="contact-row">
+        <button type="button" class="pill primary magnetic copy-email-btn" data-email="furkan_kutlar@outlook.com">
+          <svg class="icon copy-ico" aria-hidden="true"><use href="#copy"/></svg>
+          <svg class="icon check-ico" aria-hidden="true"><use href="#check"/></svg>
+          <span class="copy-label" data-i18n="ctaCopyEmail">E-postayı kopyala</span>
+        </button>
+        <a class="pill secondary magnetic" href="Furkan-Kutlar-CV.pdf?v=2" download>
+          <svg class="icon" aria-hidden="true"><use href="#download"/></svg>
+          <span data-i18n="ctaCv">CV’mi indir</span>
+        </a>
+        <a class="pill secondary magnetic" href="https://github.com/furkankutlar" target="_blank" rel="noopener noreferrer">
+          <svg class="icon" aria-hidden="true"><use href="#github"/></svg>
+          <span>GitHub</span>
+        </a>
       </div>
-      <div class="bottom"><small>© 2026 Furkan Kutlar</small><a href="#baslangic">Başa dön ↑</a></div>
+    </div>
+
+    <div class="footer-bar">
+      <small>© 2026 Furkan Kutlar</small>
+      <div class="footer-links">
+        <a href="echo/">ECHO <span data-i18n="linkSupport">Destek</span></a>
+        <a href="echo/privacy-policy.html">ECHO <span data-i18n="linkPrivacy">Gizlilik</span></a>
+        <a href="minihesap/">Mini Hesap <span data-i18n="linkSupport">Destek</span></a>
+        <a href="minihesap/privacy-policy.html">Mini Hesap <span data-i18n="linkPrivacy">Gizlilik</span></a>
+      </div>
+      <a class="back-top" href="#baslangic" data-i18n="backTop">Başa dön ↑</a>
     </div>
   </footer>
+
+  <div class="toast" role="status" aria-live="polite" aria-atomic="true" hidden></div>
+
+  <!-- Minimalist Gallery Dialogs -->
   <dialog id="proje-echo" aria-labelledby="title-echo">
     <div class="dialog-bar">
       <h2 id="title-echo">ECHO</h2>
-      <a href="#projeler" class="dismiss" aria-label="Kapat" autofocus><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></a>
+      <a href="#projeler" class="dismiss" aria-label="Kapat" data-i18n-aria="closeAria" autofocus>
+        <svg class="icon" aria-hidden="true"><use href="#close"/></svg>
+      </a>
     </div>
     <div class="case">
-      <div class="gallery" role="group" aria-label="ECHO ekran görüntüleri">
+      <div class="gallery" role="group" aria-label="ECHO ekran görüntüleri" data-i18n-aria="echoGalleryAria">
         <div class="slides">
-          <img loading="lazy" decoding="async" src="assets/echo-03_citadel.webp" alt="Saat kulesi ve zaman geçidi">
-          <img loading="lazy" decoding="async" src="assets/echo-04_foundry.webp" alt="Dökümhane bölümü" hidden>
-          <img loading="lazy" decoding="async" src="assets/echo-05_aether.webp" alt="Aether bölümü" hidden>
+          <img loading="lazy" decoding="async" src="assets/echo-03_citadel.webp" alt="Saat kulesi ve zaman geçidi" data-caption-tr="Saat kulesi ve zaman geçidi" data-caption-en="Clocktower and time portal">
+          <img loading="lazy" decoding="async" src="assets/echo-04_foundry.webp" alt="Dökümhane bölümü" data-caption-tr="Dökümhane bölümü" data-caption-en="Foundry level" hidden>
+          <img loading="lazy" decoding="async" src="assets/echo-05_aether.webp" alt="Aether bölümü" data-caption-tr="Aether bölümü" data-caption-en="Aether world" hidden>
         </div>
-        <div class="pager">
-          <button aria-label="Önceki görsel"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
-          <span aria-live="polite" aria-atomic="true">1 / 3</span>
-          <button aria-label="Sonraki görsel"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+        <div class="gallery-bar">
+          <p class="slide-caption" aria-live="polite">Saat kulesi ve zaman geçidi</p>
+          <div class="pager">
+            <button type="button" aria-label="Önceki görsel" data-i18n-aria="prevImgAria"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+            <div class="pager-dots" aria-hidden="true"></div>
+            <span aria-live="polite" aria-atomic="true">1 / 3</span>
+            <button type="button" aria-label="Sonraki görsel" data-i18n-aria="nextImgAria"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+          </div>
         </div>
       </div>
       <div class="case-copy">
-        <h3>Mobil oyun</h3>
-        <p>Bir düğmenin üzerinde dururken aynı anda kapıdan nasıl geçersin? ECHO’da zamanı geri sardığında eski hareketlerini bir kopyan tekrarlıyor. O düğmeyi basılı tutarken sen çıkışa ulaşabiliyorsun.</p>
-        <ul class="features"><li>Hareket kaydı ve zaman döngüleri</li><li>Lazerler, geçitler ve eş zamanlı bulmacalar</li><li>Toplanabilir kristaller ve karakter kostümleri</li></ul>
-        <ul class="tags"><li>Dart</li><li>Flutter</li></ul>
+        <h3 data-i18n="echoModalSub">Mobil Bulmaca Oyunu</h3>
+        <p data-i18n="echoModalDesc">Bir düğmenin üzerinde dururken aynı anda kapıdan nasıl geçersin? ECHO’da zamanı geri sardığında eski hareketlerini bir kopyan tekrarlıyor. O düğmeyi basılı tutarken sen çıkışa ulaşabiliyorsun.</p>
+        <ul class="features">
+          <li data-i18n="echoFeat1">Hareket kaydı ve eş zamanlı zaman döngüleri</li>
+          <li data-i18n="echoFeat2">Lazerler, basma plakaları ve 3 dünyada 15 bölüm</li>
+          <li data-i18n="echoFeat3">Kronos kristalleri ve karakter kostümleri</li>
+        </ul>
+        <p class="case-stack">Dart · Flutter</p>
         <div class="destinations">
-          <a href="https://apps.apple.com/tr/app/echo-zaman-d%C3%B6ng%C3%BCs%C3%BC/id6843800962" target="_blank" rel="noopener noreferrer" class="btn primary">App Store’da aç <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
-          <a href="echo/">Destek</a>
+          <a href="https://apps.apple.com/tr/app/echo-zaman-d%C3%B6ng%C3%BCs%C3%BC/id6843800962" target="_blank" rel="noopener noreferrer" class="pill sm primary">
+            <span data-i18n="echoCtaFull">App Store’da aç</span>
+            <svg class="icon sm" aria-hidden="true"><use href="#arrow"/></svg>
+          </a>
+          <a href="echo/" class="pill sm secondary" data-i18n="linkSupport">Destek</a>
         </div>
       </div>
     </div>
   </dialog>
+
   <dialog id="proje-mini-hesap" aria-labelledby="title-mini-hesap">
     <div class="dialog-bar">
       <h2 id="title-mini-hesap">Mini Hesap</h2>
-      <a href="#projeler" class="dismiss" aria-label="Kapat" autofocus><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></a>
+      <a href="#projeler" class="dismiss" aria-label="Kapat" data-i18n-aria="closeAria" autofocus>
+        <svg class="icon" aria-hidden="true"><use href="#close"/></svg>
+      </a>
     </div>
     <div class="case">
-      <div class="gallery" role="group" aria-label="Mini Hesap ekran görüntüleri">
+      <div class="gallery" role="group" aria-label="Mini Hesap ekran görüntüleri" data-i18n-aria="miniGalleryAria">
         <div class="slides">
-          <img loading="lazy" decoding="async" src="assets/mini-hesap.png" alt="Alış ve satış işlemi">
-          <img loading="lazy" decoding="async" src="assets/mini-prices.png" alt="Ürün fiyatları" hidden>
-          <img loading="lazy" decoding="async" src="assets/mini-report.png" alt="İşlem raporu" hidden>
+          <img loading="lazy" decoding="async" src="assets/mini-hesap.png" alt="Alış ve satış işlemi" data-caption-tr="Alış ve satış işlemi" data-caption-en="Buy &amp; sell calculation">
+          <img loading="lazy" decoding="async" src="assets/mini-prices.png" alt="Ürün fiyatları" data-caption-tr="Ürün fiyat listesi" data-caption-en="Custom product price list" hidden>
+          <img loading="lazy" decoding="async" src="assets/mini-report.png" alt="İşlem raporu" data-caption-tr="İşlem geçmişi ve rapor" data-caption-en="Transaction history &amp; reports" hidden>
         </div>
-        <div class="pager">
-          <button aria-label="Önceki görsel"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
-          <span aria-live="polite" aria-atomic="true">1 / 3</span>
-          <button aria-label="Sonraki görsel"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+        <div class="gallery-bar">
+          <p class="slide-caption" aria-live="polite">Alış ve satış işlemi</p>
+          <div class="pager">
+            <button type="button" aria-label="Önceki görsel" data-i18n-aria="prevImgAria"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+            <div class="pager-dots" aria-hidden="true"></div>
+            <span aria-live="polite" aria-atomic="true">1 / 3</span>
+            <button type="button" aria-label="Sonraki görsel" data-i18n-aria="nextImgAria"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+          </div>
         </div>
       </div>
       <div class="case-copy">
-        <h3>Mobil ve web uygulaması</h3>
-        <p>Esnafın tartı başında kullanabileceği bir alış ve satış defteri. Brüt ağırlık, dara ve kilogram fiyatı girildiğinde net miktarı ve ödenecek tutarı hesaplıyor.</p>
-        <ul class="features"><li>Ürüne göre ayrı alış ve satış fiyatları</li><li>Çevrimdışı işlem geçmişi</li><li>PDF fiş ve CSV raporu</li></ul>
-        <ul class="tags"><li>TypeScript</li><li>React Native</li><li>Expo</li></ul>
+        <h3 data-i18n="miniModalSub">Mobil ve Web Uygulaması</h3>
+        <p data-i18n="miniModalDesc">Esnafın tartı başında kullanabileceği hızlı bir alış ve satış defteri. Brüt ağırlık, dara ve kilogram fiyatı girildiğinde net miktarı ve ödenecek tutarı anında hesaplıyor.</p>
+        <ul class="features">
+          <li data-i18n="miniFeat1">Ürüne göre ayrı alış ve satış birim fiyatları</li>
+          <li data-i18n="miniFeat2">Çevrimdışı işlem geçmişi ve anlık fire/dara hesabı</li>
+          <li data-i18n="miniFeat3">Paylaşılabilir PDF fiş ve CSV raporu</li>
+        </ul>
+        <p class="case-stack">TypeScript · React Native · Expo</p>
         <div class="destinations">
-          <a href="https://minihesap.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn primary">Uygulamayı aç <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
-          <a href="minihesap/">Destek</a>
+          <a href="https://minihesap.vercel.app/" target="_blank" rel="noopener noreferrer" class="pill sm primary">
+            <span data-i18n="miniCta">Uygulamayı aç</span>
+            <svg class="icon sm" aria-hidden="true"><use href="#arrow"/></svg>
+          </a>
+          <a href="minihesap/" class="pill sm secondary" data-i18n="linkSupport">Destek</a>
         </div>
       </div>
     </div>
   </dialog>
+
   <dialog id="proje-sinav-kapisi" aria-labelledby="title-sinav-kapisi">
     <div class="dialog-bar">
       <h2 id="title-sinav-kapisi">Sınav Kapısı</h2>
-      <a href="#projeler" class="dismiss" aria-label="Kapat" autofocus><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></a>
+      <a href="#projeler" class="dismiss" aria-label="Kapat" data-i18n-aria="closeAria" autofocus>
+        <svg class="icon" aria-hidden="true"><use href="#close"/></svg>
+      </a>
     </div>
     <div class="case">
-      <div class="gallery" role="group" aria-label="Sınav Kapısı ekran görüntüleri">
+      <div class="gallery" role="group" aria-label="Sınav Kapısı ekran görüntüleri" data-i18n-aria="examGalleryAria">
         <div class="slides">
-          <img loading="lazy" decoding="async" src="assets/sinav-home.webp" alt="Ders ve konu arama">
-          <img loading="lazy" decoding="async" src="assets/sinav-deneme.webp" alt="Deneme sınavları" hidden>
-          <img loading="lazy" decoding="async" src="assets/sinav-tools.webp" alt="Çalışma araçları" hidden>
+          <img loading="lazy" decoding="async" src="assets/sinav-home.webp" alt="Ders ve konu arama" data-caption-tr="Ders ve konu arama" data-caption-en="Subject and topic search">
+          <img loading="lazy" decoding="async" src="assets/sinav-deneme.webp" alt="Deneme sınavları" data-caption-tr="Süreli deneme sınavları" data-caption-en="Timed mock exams" hidden>
+          <img loading="lazy" decoding="async" src="assets/sinav-tools.webp" alt="Çalışma araçları" data-caption-tr="Çalışma ve PDF araçları" data-caption-en="Study &amp; PDF tools" hidden>
         </div>
-        <div class="pager">
-          <button aria-label="Önceki görsel"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
-          <span aria-live="polite" aria-atomic="true">1 / 3</span>
-          <button aria-label="Sonraki görsel"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+        <div class="gallery-bar">
+          <p class="slide-caption" aria-live="polite">Ders ve konu arama</p>
+          <div class="pager">
+            <button type="button" aria-label="Önceki görsel" data-i18n-aria="prevImgAria"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+            <div class="pager-dots" aria-hidden="true"></div>
+            <span aria-live="polite" aria-atomic="true">1 / 3</span>
+            <button type="button" aria-label="Sonraki görsel" data-i18n-aria="nextImgAria"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+          </div>
         </div>
       </div>
       <div class="case-copy">
-        <h3>Eğitim sitesi</h3>
-        <p>Ortaokul öğrencileri ve mesleki sınavlara hazırlananlar için ücretsiz bir çalışma platformu. Öğrenciler bir konu seçip açıklamalı test çözüyor ve yanlış yaptıkları sorulara dönebiliyor.</p>
-        <ul class="features"><li>Ders ve konu bazında soru bankası</li><li>Süreli denemeler ve sonuç analizi</li><li>PDF test oluşturma ve net hesaplama</li></ul>
-        <ul class="tags"><li>JavaScript</li><li>HTML</li><li>CSS</li></ul>
+        <h3 data-i18n="examModalSub">Eğitim Web Platformu</h3>
+        <p data-i18n="examModalDesc">Ortaokul öğrencileri ve mesleki sınavlara hazırlananlar için ücretsiz bir çalışma platformu. Öğrenciler bir konu seçip açıklamalı test çözüyor ve yanlış yaptıkları sorulara dönebiliyor.</p>
+        <ul class="features">
+          <li data-i18n="examFeat1">Ders ve konu bazında açıklamalı soru bankası</li>
+          <li data-i18n="examFeat2">Süreli denemeler, net hesaplama ve sonuç analizi</li>
+          <li data-i18n="examFeat3">Yanlış soruları tekrar çözme ve PDF test oluşturma</li>
+        </ul>
+        <p class="case-stack">JavaScript · HTML · CSS</p>
         <div class="destinations">
-          <a href="https://sinavkapisi.com/" target="_blank" rel="noopener noreferrer" class="btn primary">Siteye git <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a href="https://sinavkapisi.com/" target="_blank" rel="noopener noreferrer" class="pill sm primary">
+            <span data-i18n="examCta">Siteye git</span>
+            <svg class="icon sm" aria-hidden="true"><use href="#arrow"/></svg>
+          </a>
         </div>
       </div>
     </div>
