@@ -7,6 +7,7 @@ Furkan Kutlar’ın kişisel portfolyo ve özgeçmiş sitesi — **[furkankutlar
 - **Gerçek Zamanlı WebGL Hero Sahnesi:** Fare ve tema değişimine tepki veren akışkan ışık/titanyum GLSL shader’ı (`hero-scene.js`)
 - **Otomatik Koyu / Açık Tema:** Sistem temasını otomatik algılayan, dairesel View Transition geçişli obsidyen–titanyum ve porselen tema sistemi
 - **Çift Dil (TR / EN):** Tüm içerik, proje galerileri ve indirilebilir A4 PDF özgeçmiş (`Furkan-Kutlar-CV.pdf` / `Furkan-Kutlar-CV-EN.pdf`) anlık senkronize
+- **Canlı Proje Önizlemeleri:** Projelerin gerçek ekran kayıtları (`demos.js`). Videolar sayfa yüklendikten sonra, yalnızca ekrandaki kart için indirilir ve aynı anda tek video oynar. Hareket azaltma ve veri tasarrufu tercihlerinde kendiliğinden başlamaz
 - **Sıfır Bağımlılık:** Saf HTML, CSS, JavaScript ve yerel değişken font (`Plus Jakarta Sans Variable`)
 
 ## Projeler

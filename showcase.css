@@ -13,8 +13,32 @@
 .showcase-item.is-flipped {
   grid-template-columns: minmax(0, 0.86fr) minmax(0, 1.24fr);
 }
-.showcase-item.is-flipped .visual-frame { order: 2 }
+.showcase-item.is-flipped .visual-wrap { order: 2 }
 .showcase-item.is-flipped .item-copy { order: 1 }
+
+/* Live Demo Clips (fetched and played only while on screen, see demos.js) */
+.visual-wrap { position: relative; min-width: 0 }
+.demo-video {
+  position: absolute; inset: 0; z-index: 3;
+  width: 100%; height: 100%; object-fit: cover;
+  opacity: 0; transition: opacity .45s ease; pointer-events: none;
+}
+.visual-wrap.is-live .demo-video { opacity: 1 }
+.demo-toggle {
+  position: absolute; right: 10px; bottom: 10px; z-index: 5;
+  display: grid; place-items: center; width: 30px; height: 30px;
+  border-radius: 50%; color: #fff;
+  background: rgba(8, 11, 20, 0.66); border: 1px solid rgba(255, 255, 255, 0.24);
+  transition: background-color .2s, transform .2s var(--ease);
+}
+.demo-toggle[hidden] { display: none }
+.demo-toggle::after { content: ''; position: absolute; inset: -8px }
+.demo-toggle:hover { background: rgba(8, 11, 20, 0.9) }
+.demo-toggle:active { transform: scale(.92) }
+.demo-toggle .icon { width: 15px; height: 15px; stroke-width: 2.4 }
+.demo-toggle .play-ico { fill: currentColor; stroke-width: 1.5 }
+.demo-toggle .pause-ico, .demo-toggle.is-playing .play-ico { display: none }
+.demo-toggle.is-playing .pause-ico { display: block }
 
 /* 3D Tilt + Specular Glint Visual Frame */
 .visual-frame {
@@ -95,8 +119,12 @@
 :root[data-theme="light"] .mini-shot {
   box-shadow: 0 22px 48px rgba(15, 32, 68, 0.20);
 }
-.mini-shot.back { transform: translate(-24%, 4%) rotate(-6deg) scale(.92); opacity: .90 }
-.mini-shot.front { transform: translate(20%, -2%) rotate(4deg); z-index: 2 }
+.mini-shot.back { transform: translate(-32%, 3%) rotate(-6deg) scale(.92); opacity: .90 }
+.mini-shot.front {
+  height: 108%; aspect-ratio: 1 / 2; overflow: hidden;
+  transform: translate(26%, 0); z-index: 2; background: #eff4f0;
+}
+.mini-shot.front img { width: 100%; height: 100%; object-fit: cover }
 
 /* Sınav Kapısı Studio Visual */
 .frame-exam {
@@ -107,7 +135,7 @@
   background: linear-gradient(145deg, #e1eaf9 0%, #ccdcf7 100%);
 }
 .exam-stage {
-  width: 100%; border-radius: 14px; overflow: hidden;
+  position: relative; width: 100%; border-radius: 14px; overflow: hidden;
   border: 1px solid rgba(255, 255, 255, 0.14);
   box-shadow: 0 24px 54px rgba(0, 0, 0, 0.42);
   transition: transform .65s var(--ease);
@@ -116,13 +144,13 @@
   border-color: rgba(15, 28, 54, 0.11);
   box-shadow: 0 22px 48px rgba(15, 32, 68, 0.16);
 }
-.exam-shot { width: 100%; display: block }
+.exam-shot { width: 100%; height: auto; display: block }
 
 @media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
   .visual-frame:hover .frame-photo { transform: scale(1.055); filter: saturate(1.14) contrast(1.06) }
   .visual-frame:hover .echo-lockup { transform: translateY(-4px) scale(1.035) }
-  .visual-frame:hover .mini-shot.back { transform: translate(-30%, 2%) rotate(-9deg) scale(.94) }
-  .visual-frame:hover .mini-shot.front { transform: translate(24%, -5%) rotate(2deg) scale(1.03) }
+  .visual-frame:hover .mini-shot.back { transform: translate(-38%, 1%) rotate(-9deg) scale(.94) }
+  .visual-frame:hover .mini-shot.front { transform: translate(28%, -1%) scale(1.015) }
   .visual-frame:hover .exam-stage { transform: translateY(-5px) scale(1.02) }
 }
 
@@ -245,13 +273,14 @@ dialog::backdrop { background: rgba(15, 24, 42, 0.42); backdrop-filter: blur(14p
 
 @media (max-width: 960px) {
   .showcase-item, .showcase-item.is-flipped { grid-template-columns: 1fr; gap: 24px }
-  .showcase-item.is-flipped .visual-frame,
+  .showcase-item.is-flipped .visual-wrap,
   .showcase-item.is-flipped .item-copy { order: initial }
   .case { grid-template-columns: 1fr; padding: 20px; gap: 20px }
 }
 
 @media (max-width: 640px) {
   .visual-frame { border-radius: 20px }
+  .demo-toggle { right: 5px; bottom: 5px; width: 26px; height: 26px }
   .gallery-bar { flex-direction: column; align-items: center; text-align: center }
   #proje-mini-hesap .slides { height: min(32dvh, 290px) }
   #proje-mini-hesap .slides img { height: min(28dvh, 255px) }

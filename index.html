@@ -14,8 +14,8 @@
   <link rel="canonical" href="https://furkankutlar.github.io/">
   <link rel="icon" href="assets/fk.svg?v=9" type="image/svg+xml">
   <link rel="preload" href="assets/plus-jakarta-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=9">
-  <link rel="stylesheet" href="showcase.css?v=9">
+  <link rel="stylesheet" href="style.css?v=10">
+  <link rel="stylesheet" href="showcase.css?v=10">
   <script>
     try {
       var st = localStorage.getItem('fk-theme');
@@ -31,6 +31,7 @@
   <script src="site.js?v=10" defer></script>
   <script src="hero-scene.js?v=9" defer></script>
   <script src="projects.js?v=9" defer></script>
+  <script src="demos.js?v=1" defer></script>
 </head>
 <body id="baslangic">
   <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -124,19 +125,26 @@
       <div class="showcase-list">
         <!-- ECHO -->
         <article class="showcase-item reveal">
-          <a class="visual-frame frame-echo tilt-surface" href="#proje-echo" aria-haspopup="dialog" aria-label="ECHO detaylarını aç" data-i18n-aria="echoOpenAria">
-            <img class="frame-photo" src="assets/citadel.webp" alt="ECHO saat kulesi silüeti">
-            <div class="frame-scrim" aria-hidden="true"></div>
-            <div class="echo-overlay" aria-hidden="true">
-              <div class="echo-lockup">
-                <svg viewBox="0 0 139 30" class="echo-mark">
-                  <path fill-rule="evenodd" d="M0 0h30v6H8v6h18v6H8v6h22v6H0zM38 0h27v6H42v18h23v6H38v-3h-4V3h4zM70 0h8v12h15V0h8v30h-8V18H78v12h-8zM110 0h25v3h4v24h-4v3h-25v-3h-4V3h4zM114 6v18h17V6z"/>
-                </svg>
-                <span class="echo-sub" data-i18n="echoCoverSub">ZAMAN DÖNGÜSÜ</span>
+          <div class="visual-wrap" data-demo>
+            <a class="visual-frame frame-echo tilt-surface" href="#proje-echo" aria-haspopup="dialog" aria-label="ECHO detaylarını aç" data-i18n-aria="echoOpenAria">
+              <img class="frame-photo" loading="lazy" decoding="async" src="assets/citadel.webp" alt="ECHO saat kulesi silüeti">
+              <div class="frame-scrim" aria-hidden="true"></div>
+              <div class="echo-overlay" aria-hidden="true">
+                <div class="echo-lockup">
+                  <svg viewBox="0 0 139 30" class="echo-mark">
+                    <path fill-rule="evenodd" d="M0 0h30v6H8v6h18v6H8v6h22v6H0zM38 0h27v6H42v18h23v6H38v-3h-4V3h4zM70 0h8v12h15V0h8v30h-8V18H78v12h-8zM110 0h25v3h4v24h-4v3h-25v-3h-4V3h4zM114 6v18h17V6z"/>
+                  </svg>
+                  <span class="echo-sub" data-i18n="echoCoverSub">ZAMAN DÖNGÜSÜ</span>
+                </div>
               </div>
-            </div>
-            <div class="frame-glint" aria-hidden="true"></div>
-          </a>
+              <video class="demo-video" data-src="assets/demo-echo.mp4?v=1" muted loop playsinline disablepictureinpicture preload="none" tabindex="-1" aria-hidden="true"></video>
+              <div class="frame-glint" aria-hidden="true"></div>
+            </a>
+            <button type="button" class="demo-toggle" hidden>
+              <svg class="icon pause-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12M15 6v12"/></svg>
+              <svg class="icon play-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 5.5v13l10-6.5z"/></svg>
+            </button>
+          </div>
 
           <div class="item-copy">
             <span class="item-kind" data-i18n="echoKind">Mobil Oyun · App Store</span>
@@ -157,13 +165,22 @@
 
         <!-- Mini Hesap -->
         <article class="showcase-item is-flipped reveal">
-          <a class="visual-frame frame-mini tilt-surface" href="#proje-mini-hesap" aria-haspopup="dialog" aria-label="Mini Hesap detaylarını aç" data-i18n-aria="miniOpenAria">
-            <div class="mini-stage" aria-hidden="true">
-              <img class="mini-shot back" src="assets/mini-report.png" alt="">
-              <img class="mini-shot front" src="assets/mini-hesap.png" alt="">
-            </div>
-            <div class="frame-glint" aria-hidden="true"></div>
-          </a>
+          <div class="visual-wrap" data-demo>
+            <a class="visual-frame frame-mini tilt-surface" href="#proje-mini-hesap" aria-haspopup="dialog" aria-label="Mini Hesap detaylarını aç" data-i18n-aria="miniOpenAria">
+              <div class="mini-stage" aria-hidden="true">
+                <img class="mini-shot back" loading="lazy" decoding="async" src="assets/mini-report.png" alt="">
+                <div class="mini-shot front">
+                  <img loading="lazy" decoding="async" src="assets/demo-mini-hesap.webp" width="480" height="960" alt="">
+                  <video class="demo-video" data-src="assets/demo-mini-hesap.mp4?v=1" muted loop playsinline disablepictureinpicture preload="none" tabindex="-1" aria-hidden="true"></video>
+                </div>
+              </div>
+              <div class="frame-glint" aria-hidden="true"></div>
+            </a>
+            <button type="button" class="demo-toggle" hidden>
+              <svg class="icon pause-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12M15 6v12"/></svg>
+              <svg class="icon play-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 5.5v13l10-6.5z"/></svg>
+            </button>
+          </div>
 
           <div class="item-copy">
             <span class="item-kind" data-i18n="miniKind">Mobil &amp; Web Uygulaması</span>
@@ -184,12 +201,19 @@
 
         <!-- Sınav Kapısı -->
         <article class="showcase-item reveal">
-          <a class="visual-frame frame-exam tilt-surface" href="#proje-sinav-kapisi" aria-haspopup="dialog" aria-label="Sınav Kapısı detaylarını aç" data-i18n-aria="examOpenAria">
-            <div class="exam-stage" aria-hidden="true">
-              <img class="exam-shot" src="assets/sinav-home.webp" alt="Sınav Kapısı arayüzü">
-            </div>
-            <div class="frame-glint" aria-hidden="true"></div>
-          </a>
+          <div class="visual-wrap" data-demo>
+            <a class="visual-frame frame-exam tilt-surface" href="#proje-sinav-kapisi" aria-haspopup="dialog" aria-label="Sınav Kapısı detaylarını aç" data-i18n-aria="examOpenAria">
+              <div class="exam-stage" aria-hidden="true">
+                <img class="exam-shot" loading="lazy" decoding="async" src="assets/demo-sinav-kapisi.webp" width="1200" height="778" alt="">
+                <video class="demo-video" data-src="assets/demo-sinav-kapisi.mp4?v=1" muted loop playsinline disablepictureinpicture preload="none" tabindex="-1" aria-hidden="true"></video>
+              </div>
+              <div class="frame-glint" aria-hidden="true"></div>
+            </a>
+            <button type="button" class="demo-toggle" hidden>
+              <svg class="icon pause-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12M15 6v12"/></svg>
+              <svg class="icon play-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 5.5v13l10-6.5z"/></svg>
+            </button>
+          </div>
 
           <div class="item-copy">
             <span class="item-kind" data-i18n="examKind">Eğitim Web Platformu</span>

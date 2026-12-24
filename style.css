@@ -485,7 +485,7 @@ h2 {
 }
 
 @media print {
-  .nav-shell, .hero-canvas, .hero-fade, .scroll-cue, .copy-email-btn, .toast, .back-top, dialog { display: none !important }
+  .nav-shell, .hero-canvas, .hero-fade, .scroll-cue, .copy-email-btn, .toast, .back-top, .demo-toggle, dialog { display: none !important }
   body { background: #fff; color: #111 }
   .hero { min-height: auto; padding: 24px 0 }
 }
