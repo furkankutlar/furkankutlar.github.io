@@ -69,7 +69,7 @@
       echoModalSub: 'Mobil Bulmaca Oyunu',
       echoModalDesc: 'Bir düğmenin üzerinde dururken aynı anda kapıdan nasıl geçersin? ECHO’da zamanı geri sardığında eski hareketlerini bir kopyan tekrarlıyor. O düğmeyi basılı tutarken sen çıkışa ulaşabiliyorsun.',
       echoFeat1: 'Hareket kaydı ve eş zamanlı zaman döngüleri',
-      echoFeat2: 'Lazerler, basma plakaları ve 3 dünyada 15 bölüm',
+      echoFeat2: 'Lazerler, basma plakaları ve 4 dünyada 20 bölüm',
       echoFeat3: 'Kronos kristalleri ve karakter kostümleri',
       miniGalleryAria: 'Mini Hesap ekran görüntüleri',
       miniModalSub: 'Mobil ve Web Uygulaması',
@@ -143,7 +143,7 @@
       echoModalSub: 'Mobile Puzzle Game',
       echoModalDesc: 'How do you stand on a pressure plate and walk through the exit at the same time? In ECHO, rewinding time spawns a clone that replays your recorded path so you can cooperate with yourself.',
       echoFeat1: 'Movement recording and concurrent time loops',
-      echoFeat2: 'Lasers, pressure plates, and 15 levels across 3 worlds',
+      echoFeat2: 'Lasers, pressure plates, and 20 levels across 4 worlds',
       echoFeat3: 'Collectible Chrono Shards and unlockable skins',
       miniGalleryAria: 'Mini Hesap screenshots',
       miniModalSub: 'Mobile & Web Application',
@@ -205,7 +205,7 @@
   /* TR / EN Language Switcher */
   let currentLang = root.dataset.lang === 'en' ? 'en' : 'tr';
 
-  function applyLanguage(lang, persist) {
+  function applyLanguage(lang) {
     if (!COPY[lang]) return;
     currentLang = lang;
     const dict = COPY[lang];
@@ -226,18 +226,31 @@
     for (const btn of langButtons) {
       btn.setAttribute('aria-pressed', String(btn.dataset.setLang === lang));
     }
-    const cvHref = lang === 'en' ? 'Furkan-Kutlar-CV-EN.pdf?v=1' : 'Furkan-Kutlar-CV.pdf?v=3';
+    const cvHref = lang === 'en' ? '../Furkan-Kutlar-CV-EN.pdf?v=1' : 'Furkan-Kutlar-CV.pdf?v=3';
     const cvFile = lang === 'en' ? 'Furkan-Kutlar-CV-EN.pdf' : 'Furkan-Kutlar-CV.pdf';
     for (const link of cvLinks) {
       link.setAttribute('href', cvHref);
       link.setAttribute('download', cvFile);
     }
-    if (persist) { try { localStorage.setItem('fk-lang', lang); } catch {} }
     window.dispatchEvent(new CustomEvent('fk:langchange', { detail: lang }));
   }
 
-  langButtons.forEach(btn => btn.addEventListener('click', () => applyLanguage(btn.dataset.setLang, true)));
-  applyLanguage(currentLang, false);
+  /* Each language has its own URL (/ and /en/), so switching navigates and keeps the scroll position. */
+  try {
+    const y = sessionStorage.getItem('fk-scroll');
+    sessionStorage.removeItem('fk-scroll');
+    if (y) window.addEventListener('load', () => window.scrollTo({ top: +y, behavior: 'instant' }), { once: true });
+  } catch {}
+  langButtons.forEach(btn => btn.addEventListener('click', () => {
+    const lang = btn.dataset.setLang;
+    if (lang === currentLang) return;
+    try {
+      localStorage.setItem('fk-lang', lang);
+      sessionStorage.setItem('fk-scroll', String(Math.round(scrollY)));
+    } catch {}
+    location.assign(lang === 'en' ? 'en/' : '../');
+  }));
+  applyLanguage(currentLang);
 
   /* Copy Email + Toast */
   let toastTimer = 0;

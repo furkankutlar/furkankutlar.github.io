@@ -10,8 +10,28 @@
   <meta property="og:url" content="https://furkankutlar.github.io/">
   <meta property="og:title" content="Furkan Kutlar — Yazılım Geliştirici">
   <meta property="og:description" content="Elektrik-Elektronik Mühendisliği öğrencisi ve yazılım geliştirici. ECHO, Mini Hesap ve Sınav Kapısı projelerim ve özgeçmişim.">
-  <meta property="og:image" content="https://furkankutlar.github.io/assets/citadel.webp">
+  <meta property="og:locale" content="tr_TR">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:image" content="https://furkankutlar.github.io/assets/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Furkan Kutlar — ECHO, Mini Hesap, Sınav Kapısı">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://furkankutlar.github.io/">
+  <link rel="alternate" hreflang="tr" href="https://furkankutlar.github.io/">
+  <link rel="alternate" hreflang="en" href="https://furkankutlar.github.io/en/">
+  <link rel="alternate" hreflang="x-default" href="https://furkankutlar.github.io/">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Furkan Kutlar",
+    "url": "https://furkankutlar.github.io/",
+    "jobTitle": "Yazılım Geliştirici",
+    "affiliation": { "@type": "CollegeOrUniversity", "name": "Adana Alparslan Türkeş Bilim ve Teknoloji Üniversitesi" },
+    "sameAs": ["https://github.com/furkankutlar"]
+  }
+  </script>
   <link rel="icon" href="assets/fk.svg?v=9" type="image/svg+xml">
   <link rel="preload" href="assets/plus-jakarta-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css?v=10">
@@ -21,14 +41,10 @@
       var st = localStorage.getItem('fk-theme');
       var sys = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
       document.documentElement.dataset.theme = (st === 'dark' || st === 'light') ? st : sys;
-      var sl = localStorage.getItem('fk-lang');
-      if (sl === 'en' || sl === 'tr') {
-        document.documentElement.lang = sl;
-        document.documentElement.dataset.lang = sl;
-      }
+      if (localStorage.getItem('fk-lang') === 'en') location.replace('en/' + location.hash);
     } catch {}
   </script>
-  <script src="site.js?v=10" defer></script>
+  <script src="site.js?v=11" defer></script>
   <script src="hero-scene.js?v=9" defer></script>
   <script src="projects.js?v=9" defer></script>
   <script src="demos.js?v=1" defer></script>
@@ -168,7 +184,7 @@
           <div class="visual-wrap" data-demo>
             <a class="visual-frame frame-mini tilt-surface" href="#proje-mini-hesap" aria-haspopup="dialog" aria-label="Mini Hesap detaylarını aç" data-i18n-aria="miniOpenAria">
               <div class="mini-stage" aria-hidden="true">
-                <img class="mini-shot back" loading="lazy" decoding="async" src="assets/mini-report.png" alt="">
+                <img class="mini-shot back" loading="lazy" decoding="async" src="assets/mini-report.webp" alt="">
                 <div class="mini-shot front">
                   <img loading="lazy" decoding="async" src="assets/demo-mini-hesap.webp" width="480" height="960" alt="">
                   <video class="demo-video" data-src="assets/demo-mini-hesap.mp4?v=1" muted loop playsinline disablepictureinpicture preload="none" tabindex="-1" aria-hidden="true"></video>
@@ -350,7 +366,7 @@
         <p data-i18n="echoModalDesc">Bir düğmenin üzerinde dururken aynı anda kapıdan nasıl geçersin? ECHO’da zamanı geri sardığında eski hareketlerini bir kopyan tekrarlıyor. O düğmeyi basılı tutarken sen çıkışa ulaşabiliyorsun.</p>
         <ul class="features">
           <li data-i18n="echoFeat1">Hareket kaydı ve eş zamanlı zaman döngüleri</li>
-          <li data-i18n="echoFeat2">Lazerler, basma plakaları ve 3 dünyada 15 bölüm</li>
+          <li data-i18n="echoFeat2">Lazerler, basma plakaları ve 4 dünyada 20 bölüm</li>
           <li data-i18n="echoFeat3">Kronos kristalleri ve karakter kostümleri</li>
         </ul>
         <p class="case-stack">Dart · Flutter</p>
@@ -375,9 +391,9 @@
     <div class="case">
       <div class="gallery" role="group" aria-label="Mini Hesap ekran görüntüleri" data-i18n-aria="miniGalleryAria">
         <div class="slides">
-          <img loading="lazy" decoding="async" src="assets/mini-hesap.png" alt="Alış ve satış işlemi" data-caption-tr="Alış ve satış işlemi" data-caption-en="Buy &amp; sell calculation">
-          <img loading="lazy" decoding="async" src="assets/mini-prices.png" alt="Ürün fiyatları" data-caption-tr="Ürün fiyat listesi" data-caption-en="Custom product price list" hidden>
-          <img loading="lazy" decoding="async" src="assets/mini-report.png" alt="İşlem raporu" data-caption-tr="İşlem geçmişi ve rapor" data-caption-en="Transaction history &amp; reports" hidden>
+          <img loading="lazy" decoding="async" src="assets/mini-hesap.webp" alt="Alış ve satış işlemi" data-caption-tr="Alış ve satış işlemi" data-caption-en="Buy &amp; sell calculation">
+          <img loading="lazy" decoding="async" src="assets/mini-prices.webp" alt="Ürün fiyatları" data-caption-tr="Ürün fiyat listesi" data-caption-en="Custom product price list" hidden>
+          <img loading="lazy" decoding="async" src="assets/mini-report.webp" alt="İşlem raporu" data-caption-tr="İşlem geçmişi ve rapor" data-caption-en="Transaction history &amp; reports" hidden>
         </div>
         <div class="gallery-bar">
           <p class="slide-caption" aria-live="polite">Alış ve satış işlemi</p>
