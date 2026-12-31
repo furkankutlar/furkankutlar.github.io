@@ -1,0 +1,682 @@
+{
+  "locales": {
+    "google": {
+      "en": "en-US",
+      "tr": "tr-TR",
+      "es": "es-ES",
+      "pt": "pt-BR",
+      "de": "de-DE",
+      "fr": "fr-FR",
+      "ja": "ja-JP",
+      "ko": "ko-KR"
+    },
+    "apple": {
+      "en": "en-US",
+      "tr": "tr",
+      "es": "es-ES",
+      "pt": "pt-BR",
+      "de": "de-DE",
+      "fr": "fr-FR",
+      "ja": "ja",
+      "ko": "ko"
+    }
+  },
+  "achievements": [
+    {
+      "id": "first",
+      "appleId": "woofle.first",
+      "points": 10,
+      "incremental": false,
+      "steps": null,
+      "hidden": false,
+      "repeatable": false,
+      "order": 1,
+      "icon": "icons/first.png",
+      "name": {
+        "en": "First walk",
+        "tr": "İlk gezinti",
+        "es": "Primer paseo",
+        "pt": "Primeiro passeio",
+        "de": "Erster Spaziergang",
+        "fr": "Première balade",
+        "ja": "はじめてのお散歩",
+        "ko": "첫 산책"
+      },
+      "description": {
+        "en": "Finish level 1.",
+        "tr": "1. bölümü bitir.",
+        "es": "Termina el nivel 1.",
+        "pt": "Termine o nível 1.",
+        "de": "Beende Level 1.",
+        "fr": "Finis le niveau 1.",
+        "ja": "レベル1をクリアする。",
+        "ko": "레벨 1을 완료하세요."
+      }
+    },
+    {
+      "id": "dogs100",
+      "appleId": "woofle.dogs100",
+      "points": 20,
+      "incremental": true,
+      "steps": 100,
+      "hidden": false,
+      "repeatable": false,
+      "order": 2,
+      "icon": "icons/dogs100.png",
+      "name": {
+        "en": "Bus driver",
+        "tr": "Otobüs şoförü",
+        "es": "Chófer de perros",
+        "pt": "Motorista de cães",
+        "de": "Busfahrer",
+        "fr": "Chauffeur de bus",
+        "ja": "バスの運転手",
+        "ko": "버스 기사"
+      },
+      "description": {
+        "en": "Send 100 dogs home.",
+        "tr": "100 köpeği evine yolla.",
+        "es": "Lleva a casa a 100 perros.",
+        "pt": "Leve 100 cães para casa.",
+        "de": "Schicke 100 Hunde nach Hause.",
+        "fr": "Ramène 100 chiens à la maison.",
+        "ja": "ワンコを100匹おうちへ送る。",
+        "ko": "강아지 100마리를 집에 보내세요."
+      }
+    },
+    {
+      "id": "dogs1000",
+      "appleId": "woofle.dogs1000",
+      "points": 40,
+      "incremental": true,
+      "steps": 1000,
+      "hidden": false,
+      "repeatable": false,
+      "order": 3,
+      "icon": "icons/dogs1000.png",
+      "name": {
+        "en": "Rush hour",
+        "tr": "Yoğun saat",
+        "es": "Hora punta",
+        "pt": "Hora do rush",
+        "de": "Hauptverkehrszeit",
+        "fr": "Heure de pointe",
+        "ja": "ラッシュアワー",
+        "ko": "러시아워"
+      },
+      "description": {
+        "en": "Send 1,000 dogs home.",
+        "tr": "1.000 köpeği evine yolla.",
+        "es": "Lleva a casa a 1000 perros.",
+        "pt": "Leve 1.000 cães para casa.",
+        "de": "Schicke 1.000 Hunde nach Hause.",
+        "fr": "Ramène 1 000 chiens à la maison.",
+        "ja": "ワンコを1,000匹おうちへ送る。",
+        "ko": "강아지 1,000마리를 집에 보내세요."
+      }
+    },
+    {
+      "id": "dogs5000",
+      "appleId": "woofle.dogs5000",
+      "points": 80,
+      "incremental": true,
+      "steps": 5000,
+      "hidden": false,
+      "repeatable": false,
+      "order": 4,
+      "icon": "icons/dogs5000.png",
+      "name": {
+        "en": "The whole town",
+        "tr": "Bütün kasaba",
+        "es": "Toda la ciudad",
+        "pt": "A cidade inteira",
+        "de": "Die ganze Stadt",
+        "fr": "Toute la ville",
+        "ja": "町じゅうのワンコ",
+        "ko": "온 동네 강아지"
+      },
+      "description": {
+        "en": "Send 5,000 dogs home.",
+        "tr": "5.000 köpeği evine yolla.",
+        "es": "Lleva a casa a 5000 perros.",
+        "pt": "Leve 5.000 cães para casa.",
+        "de": "Schicke 5.000 Hunde nach Hause.",
+        "fr": "Ramène 5 000 chiens à la maison.",
+        "ja": "ワンコを5,000匹おうちへ送る。",
+        "ko": "강아지 5,000마리를 집에 보내세요."
+      }
+    },
+    {
+      "id": "level50",
+      "appleId": "woofle.level50",
+      "points": 40,
+      "incremental": true,
+      "steps": 50,
+      "hidden": false,
+      "repeatable": false,
+      "order": 5,
+      "icon": "icons/level50.png",
+      "name": {
+        "en": "Knot by knot",
+        "tr": "Düğüm düğüm",
+        "es": "Nudo a nudo",
+        "pt": "Nó por nó",
+        "de": "Knoten für Knoten",
+        "fr": "Nœud après nœud",
+        "ja": "ひとつずつほどいて",
+        "ko": "매듭 하나씩"
+      },
+      "description": {
+        "en": "Finish level 50.",
+        "tr": "50. bölümü bitir.",
+        "es": "Termina el nivel 50.",
+        "pt": "Termine o nível 50.",
+        "de": "Beende Level 50.",
+        "fr": "Finis le niveau 50.",
+        "ja": "レベル50をクリアする。",
+        "ko": "레벨 50을 완료하세요."
+      }
+    },
+    {
+      "id": "level150",
+      "appleId": "woofle.level150",
+      "points": 60,
+      "incremental": true,
+      "steps": 150,
+      "hidden": false,
+      "repeatable": false,
+      "order": 6,
+      "icon": "icons/level150.png",
+      "name": {
+        "en": "Steady paws",
+        "tr": "Sağlam patiler",
+        "es": "Patas firmes",
+        "pt": "Patas firmes",
+        "de": "Ruhige Pfoten",
+        "fr": "Pattes sûres",
+        "ja": "たしかな足どり",
+        "ko": "든든한 발바닥"
+      },
+      "description": {
+        "en": "Finish level 150.",
+        "tr": "150. bölümü bitir.",
+        "es": "Termina el nivel 150.",
+        "pt": "Termine o nível 150.",
+        "de": "Beende Level 150.",
+        "fr": "Finis le niveau 150.",
+        "ja": "レベル150をクリアする。",
+        "ko": "레벨 150을 완료하세요."
+      }
+    },
+    {
+      "id": "level300",
+      "appleId": "woofle.level300",
+      "points": 80,
+      "incremental": true,
+      "steps": 300,
+      "hidden": false,
+      "repeatable": false,
+      "order": 7,
+      "icon": "icons/level300.png",
+      "name": {
+        "en": "Untangler",
+        "tr": "Düğüm ustası",
+        "es": "Maestro del desenredo",
+        "pt": "Mestre dos nós",
+        "de": "Meister der Knoten",
+        "fr": "Maître des nœuds",
+        "ja": "ほどきの達人",
+        "ko": "매듭의 달인"
+      },
+      "description": {
+        "en": "Finish level 300.",
+        "tr": "300. bölümü bitir.",
+        "es": "Termina el nivel 300.",
+        "pt": "Termine o nível 300.",
+        "de": "Beende Level 300.",
+        "fr": "Finis le niveau 300.",
+        "ja": "レベル300をクリアする。",
+        "ko": "레벨 300을 완료하세요."
+      }
+    },
+    {
+      "id": "level400",
+      "appleId": "woofle.level400",
+      "points": 90,
+      "incremental": true,
+      "steps": 400,
+      "hidden": false,
+      "repeatable": false,
+      "order": 8,
+      "icon": "icons/level400.png",
+      "name": {
+        "en": "Long way home",
+        "tr": "Eve uzun yol",
+        "es": "El largo camino a casa",
+        "pt": "O longo caminho para casa",
+        "de": "Der lange Heimweg",
+        "fr": "Le long chemin du retour",
+        "ja": "長い帰り道",
+        "ko": "집으로 가는 먼 길"
+      },
+      "description": {
+        "en": "Finish level 400.",
+        "tr": "400. bölümü bitir.",
+        "es": "Termina el nivel 400.",
+        "pt": "Termine o nível 400.",
+        "de": "Beende Level 400.",
+        "fr": "Finis le niveau 400.",
+        "ja": "レベル400をクリアする。",
+        "ko": "레벨 400을 완료하세요."
+      }
+    },
+    {
+      "id": "clean10",
+      "appleId": "woofle.clean10",
+      "points": 30,
+      "incremental": true,
+      "steps": 10,
+      "hidden": false,
+      "repeatable": false,
+      "order": 9,
+      "icon": "icons/clean10.png",
+      "name": {
+        "en": "All by myself",
+        "tr": "Kendi başıma",
+        "es": "Sin ayuda",
+        "pt": "Sem ajuda",
+        "de": "Ganz allein",
+        "fr": "Tout seul",
+        "ja": "ひとりでできた",
+        "ko": "혼자서도 척척"
+      },
+      "description": {
+        "en": "Solve 10 puzzles without help.",
+        "tr": "10 bulmacayı yardım almadan çöz.",
+        "es": "Resuelve 10 puzles sin ayuda.",
+        "pt": "Resolva 10 puzzles sem ajuda.",
+        "de": "Löse 10 Rätsel ohne Hilfe.",
+        "fr": "Résous 10 puzzles sans aide.",
+        "ja": "お助けなしで10問クリアする。",
+        "ko": "도움 없이 퍼즐 10개를 푸세요."
+      }
+    },
+    {
+      "id": "clean50",
+      "appleId": "woofle.clean50",
+      "points": 50,
+      "incremental": true,
+      "steps": 50,
+      "hidden": false,
+      "repeatable": false,
+      "order": 10,
+      "icon": "icons/clean50.png",
+      "name": {
+        "en": "Clear head",
+        "tr": "Berrak zihin",
+        "es": "Mente clara",
+        "pt": "Mente afiada",
+        "de": "Klarer Kopf",
+        "fr": "Esprit clair",
+        "ja": "さえた頭",
+        "ko": "맑은 머리"
+      },
+      "description": {
+        "en": "Solve 50 puzzles without help.",
+        "tr": "50 bulmacayı yardım almadan çöz.",
+        "es": "Resuelve 50 puzles sin ayuda.",
+        "pt": "Resolva 50 puzzles sem ajuda.",
+        "de": "Löse 50 Rätsel ohne Hilfe.",
+        "fr": "Résous 50 puzzles sans aide.",
+        "ja": "お助けなしで50問クリアする。",
+        "ko": "도움 없이 퍼즐 50개를 푸세요."
+      }
+    },
+    {
+      "id": "row10",
+      "appleId": "woofle.row10",
+      "points": 40,
+      "incremental": false,
+      "steps": null,
+      "hidden": false,
+      "repeatable": false,
+      "order": 11,
+      "icon": "icons/row10.png",
+      "name": {
+        "en": "No waiting",
+        "tr": "Bekleme yok",
+        "es": "Sin esperas",
+        "pt": "Sem espera",
+        "de": "Ohne Warten",
+        "fr": "Sans attendre",
+        "ja": "待ち時間なし",
+        "ko": "기다림 없이"
+      },
+      "description": {
+        "en": "Send 10 dogs in a row straight into the bus.",
+        "tr": "Üst üste 10 köpeği doğrudan otobüse bindir.",
+        "es": "Sube a 10 perros seguidos directos al autobús.",
+        "pt": "Leve 10 cães seguidos direto ao ônibus.",
+        "de": "Schicke 10 Hunde am Stück direkt in den Bus.",
+        "fr": "Envoie 10 chiens d'affilée droit dans le bus.",
+        "ja": "10匹連続でそのままバスに乗せる。",
+        "ko": "강아지 10마리를 연속으로 바로 버스에 태우세요."
+      }
+    },
+    {
+      "id": "days7",
+      "appleId": "woofle.days7",
+      "points": 40,
+      "incremental": true,
+      "steps": 7,
+      "hidden": false,
+      "repeatable": false,
+      "order": 12,
+      "icon": "icons/days7.png",
+      "name": {
+        "en": "A week of walks",
+        "tr": "Bir haftalık gezinti",
+        "es": "Una semana de paseos",
+        "pt": "Uma semana de passeios",
+        "de": "Eine Woche Gassi",
+        "fr": "Une semaine de balades",
+        "ja": "1週間のお散歩",
+        "ko": "일주일 산책"
+      },
+      "description": {
+        "en": "Solve the puzzle of the day 7 days in a row.",
+        "tr": "Günün bulmacasını üst üste 7 gün çöz.",
+        "es": "Resuelve el puzle del día 7 días seguidos.",
+        "pt": "Resolva o puzzle do dia 7 dias seguidos.",
+        "de": "Löse das Rätsel des Tages 7 Tage in Folge.",
+        "fr": "Résous le puzzle du jour 7 jours d'affilée.",
+        "ja": "今日のパズルを7日連続でクリアする。",
+        "ko": "오늘의 퍼즐을 7일 연속으로 푸세요."
+      }
+    },
+    {
+      "id": "days30",
+      "appleId": "woofle.days30",
+      "points": 90,
+      "incremental": true,
+      "steps": 30,
+      "hidden": false,
+      "repeatable": false,
+      "order": 13,
+      "icon": "icons/days30.png",
+      "name": {
+        "en": "Best friend",
+        "tr": "En iyi dost",
+        "es": "Mejor amigo",
+        "pt": "Melhor amigo",
+        "de": "Bester Freund",
+        "fr": "Meilleur ami",
+        "ja": "いちばんの親友",
+        "ko": "가장 좋은 친구"
+      },
+      "description": {
+        "en": "Solve the puzzle of the day 30 days in a row.",
+        "tr": "Günün bulmacasını üst üste 30 gün çöz.",
+        "es": "Resuelve el puzle del día 30 días seguidos.",
+        "pt": "Resolva o puzzle do dia 30 dias seguidos.",
+        "de": "Löse das Rätsel des Tages 30 Tage in Folge.",
+        "fr": "Résous le puzzle du jour 30 jours d'affilée.",
+        "ja": "今日のパズルを30日連続でクリアする。",
+        "ko": "오늘의 퍼즐을 30일 연속으로 푸세요."
+      }
+    },
+    {
+      "id": "park1",
+      "appleId": "woofle.park1",
+      "points": 40,
+      "incremental": false,
+      "steps": null,
+      "hidden": false,
+      "repeatable": false,
+      "order": 14,
+      "icon": "icons/park1.png",
+      "name": {
+        "en": "Grand opening",
+        "tr": "Büyük açılış",
+        "es": "Gran inauguración",
+        "pt": "Grande inauguração",
+        "de": "Große Eröffnung",
+        "fr": "Grande ouverture",
+        "ja": "グランドオープン",
+        "ko": "공원 개장"
+      },
+      "description": {
+        "en": "Build everything in one park.",
+        "tr": "Bir parktaki her şeyi yap.",
+        "es": "Construye todo en un parque.",
+        "pt": "Construa tudo em um parque.",
+        "de": "Baue in einem Park alles auf.",
+        "fr": "Construis tout dans un parc.",
+        "ja": "1つの公園ですべてを建てる。",
+        "ko": "공원 한 곳에 모든 것을 지으세요."
+      }
+    },
+    {
+      "id": "park6",
+      "appleId": "woofle.park6",
+      "points": 70,
+      "incremental": true,
+      "steps": 6,
+      "hidden": false,
+      "repeatable": false,
+      "order": 15,
+      "icon": "icons/park6.png",
+      "name": {
+        "en": "Park keeper",
+        "tr": "Park bekçisi",
+        "es": "Guardián de los parques",
+        "pt": "Guardião dos parques",
+        "de": "Parkwächter",
+        "fr": "Gardien des parcs",
+        "ja": "公園の管理人",
+        "ko": "공원 지킴이"
+      },
+      "description": {
+        "en": "Build everything in all six parks.",
+        "tr": "Altı parkın hepsindeki her şeyi yap.",
+        "es": "Construye todo en los seis parques.",
+        "pt": "Construa tudo nos seis parques.",
+        "de": "Baue in allen sechs Parks alles auf.",
+        "fr": "Construis tout dans les six parcs.",
+        "ja": "6つの公園すべてを完成させる。",
+        "ko": "공원 여섯 곳을 모두 완성하세요."
+      }
+    },
+    {
+      "id": "gold1",
+      "appleId": "woofle.gold1",
+      "points": 40,
+      "incremental": false,
+      "steps": null,
+      "hidden": false,
+      "repeatable": false,
+      "order": 16,
+      "icon": "icons/gold1.png",
+      "name": {
+        "en": "All that glitters",
+        "tr": "Işıl ışıl",
+        "es": "Todo brilla",
+        "pt": "Tudo brilha",
+        "de": "Alles glänzt",
+        "fr": "Tout brille",
+        "ja": "キラキラ公園",
+        "ko": "반짝반짝 공원"
+      },
+      "description": {
+        "en": "Make everything in one park sparkle.",
+        "tr": "Bir parktaki her şeyi ışılt.",
+        "es": "Haz brillar todo en un parque.",
+        "pt": "Faça tudo brilhar em um parque.",
+        "de": "Bringe in einem Park alles zum Glänzen.",
+        "fr": "Fais briller tout un parc.",
+        "ja": "1つの公園のすべてをキラキラにする。",
+        "ko": "공원 한 곳의 모든 것을 반짝이게 하세요."
+      }
+    },
+    {
+      "id": "album20",
+      "appleId": "woofle.album20",
+      "points": 40,
+      "incremental": true,
+      "steps": 20,
+      "hidden": false,
+      "repeatable": false,
+      "order": 17,
+      "icon": "icons/album20.png",
+      "name": {
+        "en": "New friends",
+        "tr": "Yeni arkadaşlar",
+        "es": "Nuevos amigos",
+        "pt": "Novos amigos",
+        "de": "Neue Freunde",
+        "fr": "Nouveaux amis",
+        "ja": "新しい友だち",
+        "ko": "새로운 친구들"
+      },
+      "description": {
+        "en": "Meet 20 dogs for your album.",
+        "tr": "Albümün için 20 köpekle tanış.",
+        "es": "Conoce a 20 perros para tu álbum.",
+        "pt": "Conheça 20 cães para o seu álbum.",
+        "de": "Triff 20 Hunde für dein Album.",
+        "fr": "Rencontre 20 chiens pour ton album.",
+        "ja": "アルバムのワンコ20匹と出会う。",
+        "ko": "앨범에 강아지 20마리를 모으세요."
+      }
+    },
+    {
+      "id": "album60",
+      "appleId": "woofle.album60",
+      "points": 70,
+      "incremental": true,
+      "steps": 60,
+      "hidden": false,
+      "repeatable": false,
+      "order": 18,
+      "icon": "icons/album60.png",
+      "name": {
+        "en": "Everybody knows me",
+        "tr": "Beni herkes tanır",
+        "es": "Todos me conocen",
+        "pt": "Todos me conhecem",
+        "de": "Alle kennen mich",
+        "fr": "Tout le monde me connaît",
+        "ja": "みんなの人気者",
+        "ko": "모두의 친구"
+      },
+      "description": {
+        "en": "Meet 60 dogs for your album.",
+        "tr": "Albümün için 60 köpekle tanış.",
+        "es": "Conoce a 60 perros para tu álbum.",
+        "pt": "Conheça 60 cães para o seu álbum.",
+        "de": "Triff 60 Hunde für dein Album.",
+        "fr": "Rencontre 60 chiens pour ton album.",
+        "ja": "アルバムのワンコ60匹と出会う。",
+        "ko": "앨범에 강아지 60마리를 모으세요."
+      }
+    },
+    {
+      "id": "packs6",
+      "appleId": "woofle.packs6",
+      "points": 30,
+      "incremental": true,
+      "steps": 6,
+      "hidden": false,
+      "repeatable": false,
+      "order": 19,
+      "icon": "icons/packs6.png",
+      "name": {
+        "en": "Full wardrobe",
+        "tr": "Dolu gardırop",
+        "es": "Armario lleno",
+        "pt": "Guarda-roupa cheio",
+        "de": "Voller Kleiderschrank",
+        "fr": "Garde-robe complète",
+        "ja": "いっぱいのクローゼット",
+        "ko": "가득 찬 옷장"
+      },
+      "description": {
+        "en": "Own 6 looks for your dogs.",
+        "tr": "Köpeklerin için 6 kılık edin.",
+        "es": "Consigue 6 estilos para tus perros.",
+        "pt": "Tenha 6 visuais para os seus cães.",
+        "de": "Besitze 6 Looks für deine Hunde.",
+        "fr": "Possède 6 styles pour tes chiens.",
+        "ja": "ワンコの着せ替えを6種類集める。",
+        "ko": "강아지 스타일 6종을 모으세요."
+      }
+    },
+    {
+      "id": "week5",
+      "appleId": "woofle.week5",
+      "points": 40,
+      "incremental": false,
+      "steps": null,
+      "hidden": false,
+      "repeatable": false,
+      "order": 20,
+      "icon": "icons/week5.png",
+      "name": {
+        "en": "Festival week",
+        "tr": "Şenlik haftası",
+        "es": "Semana de fiesta",
+        "pt": "Semana de festa",
+        "de": "Festwoche",
+        "fr": "Semaine de fête",
+        "ja": "お祭りウィーク",
+        "ko": "축제 주간"
+      },
+      "description": {
+        "en": "Solve all five puzzles of one week.",
+        "tr": "Bir haftanın beş bulmacasını da çöz.",
+        "es": "Resuelve los cinco puzles de una semana.",
+        "pt": "Resolva os cinco puzzles de uma semana.",
+        "de": "Löse alle fünf Rätsel einer Woche.",
+        "fr": "Résous les cinq puzzles d'une semaine.",
+        "ja": "1週間の5問をすべてクリアする。",
+        "ko": "한 주의 퍼즐 다섯 개를 모두 푸세요."
+      }
+    }
+  ],
+  "leaderboards": [
+    {
+      "id": "daily_days",
+      "appleId": "woofle.daily_days",
+      "order": "higher is better",
+      "apple": {
+        "type": "classic",
+        "submission": "best score",
+        "sort": "high to low",
+        "format": "integer",
+        "range": [
+          1,
+          100000
+        ]
+      },
+      "google": {
+        "format": "numeric, 0 decimals",
+        "tamperProtection": true,
+        "limits": [
+          1,
+          100000
+        ]
+      },
+      "icon": "icons/daily_days.png",
+      "name": {
+        "en": "Daily puzzles in a row",
+        "tr": "Üst üste günlük bulmaca",
+        "es": "Puzles diarios seguidos",
+        "pt": "Puzzles diários seguidos",
+        "de": "Tagesrätsel in Folge",
+        "fr": "Puzzles du jour d'affilée",
+        "ja": "今日のパズル連続日数",
+        "ko": "오늘의 퍼즐 연속 일수"
+      }
+    }
+  ]
+}
