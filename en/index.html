@@ -5,12 +5,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Furkan Kutlar — Software Developer</title>
-  <meta name="description" content="Furkan Kutlar — Electrical &amp; Electronics Engineering student and software developer. ECHO, Mini Hesap, Sinav Kapisi, and resume.">
+  <meta name="description" content="Furkan Kutlar — Electrical &amp; Electronics Engineering student and software developer. ECHO, Mini Hesap, Sinav Kapisi, Zobble, and resume.">
   <meta name="theme-color" content="#08090c">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://furkankutlar.github.io/en/">
   <meta property="og:title" content="Furkan Kutlar — Software Developer">
-  <meta property="og:description" content="Furkan Kutlar — Electrical &amp; Electronics Engineering student and software developer. ECHO, Mini Hesap, Sinav Kapisi, and resume.">
+  <meta property="og:description" content="Furkan Kutlar — Electrical &amp; Electronics Engineering student and software developer. ECHO, Mini Hesap, Sinav Kapisi, Zobble, and resume.">
   <meta property="og:locale" content="en_US">
   <meta property="og:locale:alternate" content="tr_TR">
   <meta property="og:image" content="https://furkankutlar.github.io/assets/og.jpg">
@@ -36,7 +36,7 @@
   <link rel="icon" href="../assets/fk.svg?v=9" type="image/svg+xml">
   <link rel="preload" href="../assets/plus-jakarta-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../style.css?v=10">
-  <link rel="stylesheet" href="../showcase.css?v=10">
+  <link rel="stylesheet" href="../showcase.css?v=11">
   <script>
     try {
       var st = localStorage.getItem('fk-theme');
@@ -44,7 +44,7 @@
       document.documentElement.dataset.theme = (st === 'dark' || st === 'light') ? st : sys;
     } catch {}
   </script>
-  <script src="../site.js?v=11" defer></script>
+  <script src="../site.js?v=12" defer></script>
   <script src="../hero-scene.js?v=9" defer></script>
   <script src="../projects.js?v=9" defer></script>
   <script src="../demos.js?v=1" defer></script>
@@ -133,7 +133,7 @@
     <section class="wrap section" id="projeler">
       <div class="section-intro reveal">
         <h2 data-i18n="titleProjects">Selected Projects</h2>
-        <p data-i18n="subProjects">Mobile games, apps, and web products I designed and shipped.</p>
+        <p data-i18n="subProjects">Mobile games, apps, and web products I designed and built.</p>
       </div>
 
       <div class="showcase-list">
@@ -241,6 +241,39 @@
                   <span data-i18n="examCta">Visit site</span>
                   <svg class="icon sm" aria-hidden="true"><use href="#arrow"/></svg>
                 </a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Zobble (beta, no public link yet) -->
+        <article class="showcase-item is-flipped reveal">
+          <div class="visual-wrap" data-demo>
+            <a class="visual-frame frame-zobble tilt-surface" href="#proje-zobble" aria-haspopup="dialog" aria-label="Open Zobble details" data-i18n-aria="zobbleOpenAria">
+              <div class="zobble-stage" aria-hidden="true">
+                <img class="zobble-logo" loading="lazy" decoding="async" src="../assets/zobble-logo.webp" width="800" height="237" alt="">
+                <img class="zobble-dog" loading="lazy" decoding="async" src="../assets/zobble-dog.webp" width="640" height="606" alt="">
+                <div class="zobble-phone">
+                  <img loading="lazy" decoding="async" src="../assets/demo-zobble.webp" width="480" height="960" alt="">
+                  <video class="demo-video" data-src="../assets/demo-zobble.mp4?v=1" muted loop playsinline disablepictureinpicture preload="none" tabindex="-1" aria-hidden="true"></video>
+                </div>
+              </div>
+              <div class="frame-glint" aria-hidden="true"></div>
+            </a>
+            <button type="button" class="demo-toggle" hidden>
+              <svg class="icon pause-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12M15 6v12"/></svg>
+              <svg class="icon play-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 5.5v13l10-6.5z"/></svg>
+            </button>
+          </div>
+
+          <div class="item-copy">
+            <span class="item-kind" data-i18n="zobbleKind">Mobile Puzzle Game</span>
+            <h3 class="has-badge"><a href="#proje-zobble" aria-haspopup="dialog">Zobble</a> <span class="beta-badge">Beta</span></h3>
+            <p data-i18n="zobbleDesc">A 3D puzzle game about very long, very tangled dogs. Free them in the right order and send each one to the bus that matches its sweater. One tap to play, no timer.</p>
+            <div class="item-meta">
+              <span class="stack-line">JavaScript · Three.js · Capacitor</span>
+              <div class="item-actions">
+                <a class="pill sm secondary" href="#proje-zobble" aria-haspopup="dialog" data-i18n="btnInspect">Inspect</a>
               </div>
             </div>
           </div>
@@ -462,6 +495,44 @@
             <svg class="icon sm" aria-hidden="true"><use href="#arrow"/></svg>
           </a>
         </div>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="proje-zobble" aria-labelledby="title-zobble">
+    <div class="dialog-bar">
+      <h2 id="title-zobble" class="has-badge">Zobble <span class="beta-badge">Beta</span></h2>
+      <a href="#projeler" class="dismiss" aria-label="Close" data-i18n-aria="closeAria" autofocus>
+        <svg class="icon" aria-hidden="true"><use href="#close"/></svg>
+      </a>
+    </div>
+    <div class="case">
+      <div class="gallery" role="group" aria-label="Zobble screenshots" data-i18n-aria="zobbleGalleryAria">
+        <div class="slides">
+          <img loading="lazy" decoding="async" src="../assets/zobble-play.webp" width="640" height="1280" alt="Buses, cushions, and the tangle of dogs" data-caption-tr="Otobüsler, minderler ve köpek düğümü" data-caption-en="Buses, cushions, and the tangle of dogs">
+          <img loading="lazy" decoding="async" src="../assets/zobble-park.webp" width="640" height="1280" alt="Parks rebuilt with the bones you earn" data-caption-tr="Kemiklerle yeniden kurulan parklar" data-caption-en="Parks rebuilt with the bones you earn" hidden>
+          <img loading="lazy" decoding="async" src="../assets/zobble-packs.webp" width="640" height="1280" alt="Dog packs to collect" data-caption-tr="Toplanabilir köpek takımları" data-caption-en="Dog packs to collect" hidden>
+        </div>
+        <div class="gallery-bar">
+          <p class="slide-caption" aria-live="polite">Buses, cushions, and the tangle of dogs</p>
+          <div class="pager">
+            <button type="button" aria-label="Previous image" data-i18n-aria="prevImgAria"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+            <div class="pager-dots" aria-hidden="true"></div>
+            <span aria-live="polite" aria-atomic="true">1 / 3</span>
+            <button type="button" aria-label="Next image" data-i18n-aria="nextImgAria"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+          </div>
+        </div>
+      </div>
+      <div class="case-copy">
+        <h3 data-i18n="zobbleModalSub">3D Mobile Puzzle Game</h3>
+        <p data-i18n="zobbleModalDesc">Tap a dog with a free way out and it walks to the bus that matches its sweater. If the color is wrong, it waits on a cushion, and once every cushion is taken the puzzle is stuck. The order you free them in is the whole challenge.</p>
+        <ul class="features">
+          <li data-i18n="zobbleFeat1">400 individually tested puzzles, plus a new one every day</li>
+          <li data-i18n="zobbleFeat2">Six parks to rebuild with the bones you earn</li>
+          <li data-i18n="zobbleFeat3">No timer, and it works offline</li>
+        </ul>
+        <p class="case-stack">JavaScript · Three.js · Capacitor</p>
+        <p class="beta-note"><span class="beta-dot" aria-hidden="true"></span><span data-i18n="zobbleStatus">Currently in beta</span></p>
       </div>
     </div>
   </dialog>

@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Furkan Kutlar — Yazılım Geliştirici</title>
-  <meta name="description" content="Furkan Kutlar, Elektrik-Elektronik Mühendisliği öğrencisi ve yazılım geliştirici. ECHO, Mini Hesap ve Sınav Kapısı projelerim ve özgeçmişim.">
+  <meta name="description" content="Furkan Kutlar, Elektrik-Elektronik Mühendisliği öğrencisi ve yazılım geliştirici. ECHO, Mini Hesap, Sınav Kapısı ve Zobble projelerim ve özgeçmişim.">
   <meta name="theme-color" content="#08090c">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://furkankutlar.github.io/">
   <meta property="og:title" content="Furkan Kutlar — Yazılım Geliştirici">
-  <meta property="og:description" content="Elektrik-Elektronik Mühendisliği öğrencisi ve yazılım geliştirici. ECHO, Mini Hesap ve Sınav Kapısı projelerim ve özgeçmişim.">
+  <meta property="og:description" content="Elektrik-Elektronik Mühendisliği öğrencisi ve yazılım geliştirici. ECHO, Mini Hesap, Sınav Kapısı ve Zobble projelerim ve özgeçmişim.">
   <meta property="og:locale" content="tr_TR">
   <meta property="og:locale:alternate" content="en_US">
   <meta property="og:image" content="https://furkankutlar.github.io/assets/og.jpg">
@@ -35,7 +35,7 @@
   <link rel="icon" href="assets/fk.svg?v=9" type="image/svg+xml">
   <link rel="preload" href="assets/plus-jakarta-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css?v=10">
-  <link rel="stylesheet" href="showcase.css?v=10">
+  <link rel="stylesheet" href="showcase.css?v=11">
   <script>
     try {
       var st = localStorage.getItem('fk-theme');
@@ -44,7 +44,7 @@
       if (localStorage.getItem('fk-lang') === 'en') location.replace('en/' + location.hash);
     } catch {}
   </script>
-  <script src="site.js?v=11" defer></script>
+  <script src="site.js?v=12" defer></script>
   <script src="hero-scene.js?v=9" defer></script>
   <script src="projects.js?v=9" defer></script>
   <script src="demos.js?v=1" defer></script>
@@ -135,7 +135,7 @@
     <section class="wrap section" id="projeler">
       <div class="section-intro reveal">
         <h2 data-i18n="titleProjects">Seçili Projeler</h2>
-        <p data-i18n="subProjects">Tasarlayıp yayına aldığım mobil oyun, uygulama ve web projeleri.</p>
+        <p data-i18n="subProjects">Tasarlayıp geliştirdiğim mobil oyun, uygulama ve web projeleri.</p>
       </div>
 
       <div class="showcase-list">
@@ -243,6 +243,39 @@
                   <span data-i18n="examCta">Siteye git</span>
                   <svg class="icon sm" aria-hidden="true"><use href="#arrow"/></svg>
                 </a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Zobble (beta, no public link yet) -->
+        <article class="showcase-item is-flipped reveal">
+          <div class="visual-wrap" data-demo>
+            <a class="visual-frame frame-zobble tilt-surface" href="#proje-zobble" aria-haspopup="dialog" aria-label="Zobble detaylarını aç" data-i18n-aria="zobbleOpenAria">
+              <div class="zobble-stage" aria-hidden="true">
+                <img class="zobble-logo" loading="lazy" decoding="async" src="assets/zobble-logo.webp" width="800" height="237" alt="">
+                <img class="zobble-dog" loading="lazy" decoding="async" src="assets/zobble-dog.webp" width="640" height="606" alt="">
+                <div class="zobble-phone">
+                  <img loading="lazy" decoding="async" src="assets/demo-zobble.webp" width="480" height="960" alt="">
+                  <video class="demo-video" data-src="assets/demo-zobble.mp4?v=1" muted loop playsinline disablepictureinpicture preload="none" tabindex="-1" aria-hidden="true"></video>
+                </div>
+              </div>
+              <div class="frame-glint" aria-hidden="true"></div>
+            </a>
+            <button type="button" class="demo-toggle" hidden>
+              <svg class="icon pause-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12M15 6v12"/></svg>
+              <svg class="icon play-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 5.5v13l10-6.5z"/></svg>
+            </button>
+          </div>
+
+          <div class="item-copy">
+            <span class="item-kind" data-i18n="zobbleKind">Mobil Bulmaca Oyunu</span>
+            <h3 class="has-badge"><a href="#proje-zobble" aria-haspopup="dialog">Zobble</a> <span class="beta-badge">Beta</span></h3>
+            <p data-i18n="zobbleDesc">Birbirine dolanmış upuzun köpekleri doğru sırayla çözüp kazaklarının rengindeki otobüse bindirdiğin 3B bulmaca oyunu. Tek dokunuşla oynanıyor, süre sınırı yok.</p>
+            <div class="item-meta">
+              <span class="stack-line">JavaScript · Three.js · Capacitor</span>
+              <div class="item-actions">
+                <a class="pill sm secondary" href="#proje-zobble" aria-haspopup="dialog" data-i18n="btnInspect">İncele</a>
               </div>
             </div>
           </div>
@@ -464,6 +497,44 @@
             <svg class="icon sm" aria-hidden="true"><use href="#arrow"/></svg>
           </a>
         </div>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="proje-zobble" aria-labelledby="title-zobble">
+    <div class="dialog-bar">
+      <h2 id="title-zobble" class="has-badge">Zobble <span class="beta-badge">Beta</span></h2>
+      <a href="#projeler" class="dismiss" aria-label="Kapat" data-i18n-aria="closeAria" autofocus>
+        <svg class="icon" aria-hidden="true"><use href="#close"/></svg>
+      </a>
+    </div>
+    <div class="case">
+      <div class="gallery" role="group" aria-label="Zobble ekran görüntüleri" data-i18n-aria="zobbleGalleryAria">
+        <div class="slides">
+          <img loading="lazy" decoding="async" src="assets/zobble-play.webp" width="640" height="1280" alt="Bir bulmacanın ortası" data-caption-tr="Otobüsler, minderler ve köpek düğümü" data-caption-en="Buses, cushions, and the tangle of dogs">
+          <img loading="lazy" decoding="async" src="assets/zobble-park.webp" width="640" height="1280" alt="Yeniden kurulan park" data-caption-tr="Kemiklerle yeniden kurulan parklar" data-caption-en="Parks rebuilt with the bones you earn" hidden>
+          <img loading="lazy" decoding="async" src="assets/zobble-packs.webp" width="640" height="1280" alt="Köpek takımları" data-caption-tr="Toplanabilir köpek takımları" data-caption-en="Dog packs to collect" hidden>
+        </div>
+        <div class="gallery-bar">
+          <p class="slide-caption" aria-live="polite">Otobüsler, minderler ve köpek düğümü</p>
+          <div class="pager">
+            <button type="button" aria-label="Önceki görsel" data-i18n-aria="prevImgAria"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+            <div class="pager-dots" aria-hidden="true"></div>
+            <span aria-live="polite" aria-atomic="true">1 / 3</span>
+            <button type="button" aria-label="Sonraki görsel" data-i18n-aria="nextImgAria"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+          </div>
+        </div>
+      </div>
+      <div class="case-copy">
+        <h3 data-i18n="zobbleModalSub">3B Mobil Bulmaca Oyunu</h3>
+        <p data-i18n="zobbleModalDesc">Önü açık bir köpeğe dokun, kazağının rengindeki otobüse yürüsün. Renk tutmazsa minderde bekler; bütün minderler dolarsa bulmaca kilitlenir. Bu yüzden köpekleri hangi sırayla çıkaracağını önceden düşünmen gerekiyor.</p>
+        <ul class="features">
+          <li data-i18n="zobbleFeat1">Tek tek denenmiş 400 bulmaca ve her gün yeni bir tane</li>
+          <li data-i18n="zobbleFeat2">Kazanılan kemiklerle yeniden kurulan altı park</li>
+          <li data-i18n="zobbleFeat3">Süre sınırı olmadan, internetsiz oynanış</li>
+        </ul>
+        <p class="case-stack">JavaScript · Three.js · Capacitor</p>
+        <p class="beta-note"><span class="beta-dot" aria-hidden="true"></span><span data-i18n="zobbleStatus">Şu an beta aşamasında</span></p>
       </div>
     </div>
   </dialog>

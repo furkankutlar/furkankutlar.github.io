@@ -15,6 +15,7 @@ Furkan Kutlar’ın kişisel portfolyo ve özgeçmiş sitesi — **[furkankutlar
 - **[ECHO](https://apps.apple.com/tr/app/echo-zaman-d%C3%B6ng%C3%BCs%C3%BC/id6843800962)** — Zaman döngüsü mekaniğine dayalı 2B bilim-kurgu mobil bulmaca oyunu (`Dart`, `Flutter`) · [Destek](https://furkankutlar.github.io/echo/)
 - **[Mini Hesap](https://minihesap.vercel.app/)** — Esnaf için çevrimdışı alış/satış, dara hesabı, PDF fiş ve CSV rapor uygulaması (`TypeScript`, `React Native`, `Expo`) · [Destek](https://furkankutlar.github.io/minihesap/)
 - **[Sınav Kapısı](https://sinavkapisi.com/)** — Açıklamalı soru bankası, süreli deneme ve PDF test platformu (`JavaScript`, `HTML`, `CSS`)
+- **Zobble (beta)** — Uzun köpeklerin düğümünü çözüp otobüslere bindirdiğin 3B mobil bulmaca oyunu (`JavaScript`, `Three.js`, `Capacitor`)
 
 ## İngilizce Sayfa
 
