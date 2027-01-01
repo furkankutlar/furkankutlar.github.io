@@ -1,0 +1,27 @@
+<en-US>
+50 new puzzles: now 450 in all. New outfits for all 16 dog packs, and for their friends in the album. A calmer, simpler home screen. Dogs no longer walk through each other. Away for more than a day? A dog can send you a short hello, if you allow it.
+</en-US>
+<de-DE>
+50 neue Rätsel: jetzt insgesamt 450. Neue Outfits für alle 16 Hunderudel und ihre Freunde im Album. Ein ruhigerer, einfacherer Startbildschirm. Hunde laufen nicht mehr durcheinander hindurch. Länger als einen Tag weg? Ein Hund schickt dir einen kurzen Gruß, wenn du es erlaubst.
+</de-DE>
+<es-419>
+50 puzles nuevos: ahora son 450. Nuevos atuendos para las 16 manadas y sus amigos del álbum. Una pantalla de inicio más simple y tranquila. Los perros ya no se atraviesan al caminar. ¿Más de un día sin jugar? Un perro puede mandarte un saludo corto, si lo permites.
+</es-419>
+<es-ES>
+50 puzles nuevos: ahora son 450. Nuevos atuendos para las 16 manadas y sus amigos del álbum. Una pantalla de inicio más simple y tranquila. Los perros ya no se atraviesan al caminar. ¿Más de un día sin jugar? Un perro puede mandarte un saludo corto, si lo permites.
+</es-ES>
+<fr-FR>
+50 nouveaux casse-têtes : 450 en tout. De nouvelles tenues pour les 16 meutes et leurs amis de l'album. Un écran d'accueil plus simple et plus calme. Les chiens ne se traversent plus en marchant. Absent plus d'un jour ? Un chien peut t'envoyer un petit bonjour, si tu l'autorises.
+</fr-FR>
+<ja-JP>
+新しいパズル50問を追加、全部で450問に。16種類のワンコと、アルバムの友だちに新しい衣装。ホーム画面がすっきり見やすくなりました。ワンコ同士がすり抜けなくなりました。1日以上お休みすると、許可した場合だけワンコから短いあいさつが届きます。
+</ja-JP>
+<ko-KR>
+새 퍼즐 50개 추가, 이제 모두 450개예요. 강아지 팩 16종과 앨범 친구들의 새 의상. 더 단순하고 편안한 홈 화면. 강아지들이 서로 통과해 지나가지 않아요. 하루 넘게 쉬면, 허용한 경우에만 강아지가 짧은 인사를 보내요.
+</ko-KR>
+<pt-BR>
+50 novas fases: agora são 450. Roupas novas para as 16 matilhas e seus amigos do álbum. Uma tela inicial mais simples e tranquila. Os cães não atravessam mais uns aos outros. Mais de um dia sem jogar? Um cão pode mandar um oi rápido, se você permitir.
+</pt-BR>
+<tr-TR>
+50 yeni bulmaca: artık toplam 450. 16 köpek takımının hepsine ve albümdeki arkadaşlarına yeni kıyafetler. Daha sade, daha sakin bir ana ekran. Köpekler artık birbirinin içinden geçmiyor. Bir günden uzun süre oynamazsan, izin verdiysen bir köpek sana kısa bir selam yollar.
+</tr-TR>
