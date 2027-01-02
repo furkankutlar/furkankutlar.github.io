@@ -1,0 +1,27 @@
+<en-US>
+A level map: all 500 puzzles now lie on one long road. Swipe along it and tap the next level. A park of your own: get a kennel, trees, a pool and more with bones, then move and turn everything as you like. Your album dogs stroll in it. 50 new puzzles. Your progress stays.
+</en-US>
+<de-DE>
+Eine Levelkarte: Alle 500 Rätsel liegen jetzt an einem langen Weg. Dein eigener Park: Hol dir mit Knochen Hundehütte, Bäume, Pool und mehr und stell alles hin, wo du willst. Die Hunde aus deinem Album spazieren darin. 50 neue Rätsel. Dein Fortschritt bleibt erhalten.
+</de-DE>
+<es-419>
+Un mapa de niveles: los 500 puzles están ahora en un solo camino largo. Tu propio parque: consigue con huesos una casita, árboles, una piscina y más, y ponlo todo donde quieras. Los perros de tu álbum pasean por él. 50 puzles nuevos. Tu progreso se conserva.
+</es-419>
+<es-ES>
+Un mapa de niveles: los 500 puzles están ahora en un solo camino largo. Tu propio parque: consigue con huesos una caseta, árboles, una piscina y más, y ponlo todo donde quieras. Los perros de tu álbum pasean por él. 50 puzles nuevos. Tu progreso se conserva.
+</es-ES>
+<fr-FR>
+Une carte des niveaux : les 500 casse-têtes sont maintenant sur une seule longue route. Ton propre parc : obtiens avec des os une niche, des arbres, une piscine et plus, et pose tout où tu veux. Les chiens de ton album s'y promènent. 50 nouveaux casse-têtes. Ta progression est conservée.
+</fr-FR>
+<ja-JP>
+ステージマップが登場：500問のパズルが一本の長い道に並びました。自分だけの公園：ホネで犬小屋、木、プールなどを手に入れて、好きな場所に置いたり向きを変えたりできます。アルバムのワンコたちがお散歩します。新しいパズル50問。これまでの進み具合はそのままです。
+</ja-JP>
+<ko-KR>
+스테이지 지도: 퍼즐 500개가 하나의 긴 길로 이어져요. 나만의 공원: 뼈다귀로 개집, 나무, 수영장 등을 얻어 원하는 곳에 놓고 돌려 보세요. 앨범 속 강아지들이 공원을 산책해요. 새 퍼즐 50개. 지금까지의 진행은 그대로 유지돼요.
+</ko-KR>
+<pt-BR>
+Um mapa de fases: as 500 fases agora ficam em uma longa estrada. Seu próprio parque: consiga com ossos uma casinha, árvores, uma piscina e mais, e coloque tudo onde quiser. Os cães do seu álbum passeiam por ele. 50 fases novas. Seu progresso continua salvo.
+</pt-BR>
+<tr-TR>
+Bölüm haritası: 500 bulmacanın hepsi artık tek uzun yolda. Kaydır, sıradaki bölüme dokun. Kendi parkın: kemiklerinle kulübe, ağaç, havuz ve daha fazlasını al, istediğin yere koy, çevir. Albümündeki köpekler parkta gezer. 50 yeni bulmaca. İlerlemen olduğu gibi duruyor.
+</tr-TR>
